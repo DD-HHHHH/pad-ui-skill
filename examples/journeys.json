@@ -1,0 +1,115 @@
+{
+  "journeys": [
+    {
+      "name": "搜索并清空",
+      "steps": [
+        {
+          "kind": "fill",
+          "selector": "#query",
+          "value": "02"
+        },
+        {
+          "kind": "assertText",
+          "selector": "#waiting",
+          "value": "示例采集 02"
+        },
+        {
+          "kind": "fill",
+          "selector": "#query",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "关闭弹窗",
+      "steps": [
+        {
+          "kind": "click",
+          "selector": "#end"
+        },
+        {
+          "kind": "press",
+          "selector": "#cancel",
+          "value": "Escape"
+        }
+      ]
+    },
+    {
+      "name": "录制中搜索",
+      "steps": [
+        {
+          "kind": "click",
+          "selector": "#record"
+        },
+        {
+          "kind": "fill",
+          "selector": "#query",
+          "value": "02"
+        },
+        {
+          "kind": "fill",
+          "selector": "#query",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "待处理搜索",
+      "steps": [
+        {
+          "kind": "click",
+          "selector": "#todo"
+        },
+        {
+          "kind": "fill",
+          "selector": "#query",
+          "value": "02"
+        },
+        {
+          "kind": "fill",
+          "selector": "#query",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "录制中待处理搜索",
+      "steps": [
+        {
+          "kind": "click",
+          "selector": "#record"
+        },
+        {
+          "kind": "click",
+          "selector": "#todo"
+        },
+        {
+          "kind": "fill",
+          "selector": "#query",
+          "value": "02"
+        },
+        {
+          "kind": "fill",
+          "selector": "#query",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "states": 36,
+    "depth": 8,
+    "actions": 160,
+    "settleMs": 40
+  },
+  "viewports": [
+    {
+      "width": 600,
+      "height": 960
+    },
+    {
+      "width": 1150,
+      "height": 768
+    }
+  ]
+}

@@ -1,8 +1,21 @@
 # Pad UI Skill
 
-[原稿目录](knowledge/directory.md) · [查询指南](knowledge/README.md) · [校验结果](knowledge/coverage.json) · [设计标准](standards/README.md)
+[安装到 Codex](INSTALL.md) · [Skill 入口](SKILL.md) · [走查流程](core/prototype.md) · [原稿目录](knowledge/directory.md) · [查询指南](knowledge/README.md) · [校验结果](knowledge/coverage.json) · [设计标准](standards/README.md)
 
 本仓库收录 Arena Pad 的 UI Design 和 UI KIT。48 个一级入口合计 88,066 条记录，包含两个页面、305 个组件和 37 个组件集。UI Design 中的 Section 3 已整棵排除。
+
+## 使用 Skill
+
+按[完整安装说明](INSTALL.md)安装仓库根目录，在 Codex 中通过 `$pad-ui-design` 调用。保留输入的业务数据与交互，按页面、模块和组件分层查找 Pad 原稿。先检查来源和歧义，再生成单文件 HTML，逐条回放到达的状态。
+
+在完整检出目录试跑随库的可信示例，需要 Python 3.10+ 和 Node.js 22+。请为每次走查选择新的私有输出目录。
+
+```sh
+python tools/setup_skill.py --prepare
+python tools/one_shot.py examples/pad-prototype.html .private/demo-01 --cases examples/journeys.json
+```
+
+查看 `.private/demo-01/design.html` 和 `delivery.json`。浏览器回放结果与人工确认的范围分别记录，未确认的映射需按[验收清单](validation/acceptance.md)复查。用户原型、截图和审批资料请保留在本地。
 
 ## 离线浏览与查询
 

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Pad UI 设计"
+  short_description: "检索 Pad 原稿，逐页重建和验证交互原型，交付单文件 HTML"
+  brand_color: "#F98514"
+  default_prompt: "用 $pad-ui-design 逐页核对我提供的可信 HTML 原型，保留原有业务数据与交互，按 Pad 原稿重建，在离线浏览器完成验证后交付一份 HTML。"
+policy:
+  allow_implicit_invocation: true

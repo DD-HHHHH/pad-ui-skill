@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>车辆采集 · 本地示例</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 16px sans-serif;
+        color: #303030;
+      }
+      button,
+      input {
+        font: inherit;
+        cursor: pointer;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr);
+        grid-template-rows: 52px 1fr;
+        min-height: 100vh;
+      }
+      nav {
+        grid-row: 1/3;
+        padding: 12px 6px;
+        background: #ddd;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      nav button {
+        min-height: 50px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #eee;
+        padding: 0 16px;
+      }
+      main {
+        padding: 14px;
+        min-width: 0;
+      }
+      section,
+      .row,
+      .tabs,
+      article {
+        margin-bottom: 12px;
+      }
+      section,
+      article {
+        border: 1px solid #999;
+        padding: 12px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-size: 18px;
+      }
+      .record {
+        width: 100%;
+        height: 130px;
+        margin-bottom: 16px;
+      }
+      .tabs {
+        display: flex;
+        gap: 12px;
+      }
+      input {
+        width: 100%;
+        padding: 6px;
+        margin-bottom: 14px;
+      }
+      small {
+        display: block;
+        margin-top: 10px;
+      }
+      dialog {
+        width: min(360px, 90vw);
+      }
+      dialog p {
+        margin: 20px 0;
+      }
+      dialog form {
+        display: flex;
+        gap: 12px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <nav aria-label="主导航">
+        <button id="home" data-page="home">工作台</button>
+        <button id="tasks" data-page="tasks" aria-current="page">任务</button>
+        <button id="settings" data-page="settings">配置</button>
+      </nav>
+      <header>
+        <h1>任务</h1>
+        <span>测试车 01</span>
+      </header>
+      <main>
+        <div
+          id="taskView"
+          data-pad-title="任务-有执行任务-开始录制"
+          data-pad-parent="59971:25404"
+        >
+          <section class="panel">
+            <div class="row">
+              <span class="tag" data-status="running">正在执行</span
+              ><span>示例采集 01</span>
+            </div>
+            <button id="record" class="record" aria-pressed="false">
+              开始录制
+            </button>
+          </section>
+          <section class="panel">
+            <div class="tabs" role="tablist">
+              <button role="tab" id="all" aria-selected="true">全部</button
+              ><button role="tab" id="todo" aria-selected="false">
+                待处理
+              </button>
+            </div>
+            <input
+              id="query"
+              type="search"
+              placeholder="按任务名称搜索"
+              aria-label="搜索任务"
+            />
+            <article id="running" data-status="running">
+              <div class="row">
+                <h2>示例采集 01</h2>
+                <button id="end" class="outline">结束</button>
+              </div>
+              <p>执行人 · 测试员 A</p>
+              <small>任务类型 · 行泊一体</small>
+            </article>
+            <article id="waiting">
+              <div class="row">
+                <h2>示例采集 02</h2>
+                <button id="run" disabled>执行</button>
+              </div>
+              <p>执行人 · 测试员 B</p>
+              <small>任务类型 · 道路验证</small>
+            </article>
+          </section>
+        </div>
+        <div
+          id="homeView"
+          hidden
+          data-pad-source="59971:17970"
+          data-pad-title="工作台"
+        >
+          <article>
+            <div class="row">
+              <h2>车辆状态</h2>
+              <span class="tag">已连接</span>
+            </div>
+            <p>测试车 01</p>
+            <small>本地测试数据</small>
+          </article>
+        </div>
+        <div
+          id="settingsView"
+          hidden
+          data-pad-title="配置"
+          data-pad-parent="59971:36219"
+        >
+          <section class="panel">
+            <div class="row">
+              <h2>录制配置</h2>
+              <span>默认方案</span>
+            </div>
+            <p>采集场景 · 城市道路</p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <dialog id="confirm" aria-labelledby="dialogtitle">
+      <h2 id="dialogtitle">结束任务</h2>
+      <p>确定结束本次采集吗？</p>
+      <form method="dialog">
+        <button id="cancel" value="cancel" class="secondary">取消</button>
+        <button id="accept" value="end">确定</button>
+      </form>
+    </dialog>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      let recording = false,
+        todo = false;
+      function navigate(which) {
+        for (const b of document.querySelectorAll("nav button")) {
+          const selected = b.dataset.page === which;
+          byId(
+            (b.dataset.page === "tasks" ? "task" : b.dataset.page) + "View",
+          ).hidden = !selected;
+          if (selected) {
+            b.setAttribute("aria-current", "page");
+            document.querySelector("h1").textContent = b.textContent;
+          } else b.removeAttribute("aria-current");
+        }
+        if (which !== "tasks") {
+          todo = false;
+          byId("query").value = "";
+          recording = false;
+          update();
+        }
+        location.hash = "view-" + which;
+      }
+      function update() {
+        byId("record").textContent = recording ? "连续录制中" : "开始录制";
+        byId("record").setAttribute("aria-pressed", String(recording));
+        byId("taskView").dataset.padTitle = recording
+          ? "任务-有执行任务-录制中"
+          : "任务-有执行任务-开始录制";
+        byId("all").setAttribute("aria-selected", String(!todo));
+        byId("todo").setAttribute("aria-selected", String(todo));
+        const filter = byId("query").value;
+        byId("running").hidden = todo || !"示例采集 01".includes(filter);
+        byId("waiting").hidden = !"示例采集 02".includes(filter);
+      }
+      for (const b of document.querySelectorAll("nav button"))
+        b.onclick = () => navigate(b.dataset.page);
+      byId("record").onclick = () => {
+        recording = !recording;
+        update();
+      };
+      byId("todo").onclick = () => {
+        todo = true;
+        update();
+      };
+      byId("all").onclick = () => {
+        todo = false;
+        update();
+      };
+      byId("query").oninput = update;
+      byId("end").onclick = () => byId("confirm").showModal();
+      byId("confirm").onclose = () => {
+        if (byId("confirm").returnValue === "end") {
+          todo = true;
+          recording = false;
+          update();
+        }
+      };
+      navigate("tasks");
+    </script>
+  </body>
+</html>
