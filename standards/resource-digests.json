@@ -1,0 +1,13 @@
+{
+  "pad/layers/drafts.jsonl.gz": "3b1c39797ce02f6c65d68ceaa57e830f76110439b8a7a8fec478514c4aba1398",
+  "pad/layers/components.jsonl.gz": "d5dc6ca9789c50e0d3c4673a9d7351de15ed95a61e9ceefb591e7a192f6baa8e",
+  "pad/snapshot.json": "4e461935d4a626a37feeae61b74cdb57a089e948478cddd90c7ae9be16167b93",
+  "pad/images.json": "3e9975789f97900e71c5435c05c6dd8514eb3396374f0a103c3d7b98cb802bd3",
+  "pad/vectors.json.gz": "5b154d33290eca0cb59361ac7757b5955778669b52f345ea770033c566782636",
+  "pad/outlines.json.gz": "fdbd3ad71def370fb39ea377d67c6d046c1276602226bcce73b0cc4cff3be902",
+  "pad/blobs.json.gz": "38b5b00cd3738584cb0a40efd82bd1b8debc2a91d9317ae4c4ea67778d41d2e7",
+  "standards/figma-link-input.json": "1077a8cf83e36cfbd6cf48505579d930d1b3b48d48edf357c20ee7f3485f0821",
+  "standards/media-allowlist.json": "685c85b2b3fc01e027f409f59404a93a9f42c21bc7dd8ccb144d4bcb9c7d9b42",
+  "standards/instance-media.json": "8bfb9919d6c6f70952a9702a6fad68e6733f7abf13dda5b0d56f8185d8e4e7ed",
+  "standards/field-groups.json": "4833c56be39cabc26af0daba348c54993dfbe09d59e872d00ea3dc664155f8db"
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data:; connect-src 'none'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Pad UI · 离线资源库</title>
+    <link rel="stylesheet" href="viewer.css" />
+    <script defer src="data.js"></script>
+    <script defer src="render.js"></script>
+    <script defer src="viewer.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 30 30" width="31" height="31" aria-hidden="true">
+          <rect width="30" height="30" rx="8" fill="#F98514" />
+          <path
+            d="M8 22V8h9.5a5 5 0 0 1 0 10H14v-4h3.5a1 1 0 1 0 0-2H12v10Z"
+            fill="#fff"
+          />
+        </svg>
+        <h1>Pad UI <span>资源库</span></h1>
+      </div>
+      <div id="totals"></div>
+      <button id="coverage" type="button"><i></i>收录范围</button>
+    </header>
+    <main>
+      <aside id="library">
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m16 16 6 6" />
+          </svg>
+          <input
+            type="search"
+            id="q"
+            placeholder="标题、图层或节点 ID"
+            aria-label="搜索标题、图层或节点 ID"
+          /><kbd>/</kbd>
+        </div>
+        <nav class="tabs" id="pages">
+          <button data-page="drafts" aria-pressed="true">UI Design</button
+          ><button data-page="components">UI KIT</button
+          ><button data-page="">全部</button>
+        </nav>
+        <div class="filter">
+          <select id="root" aria-label="一级入口"></select>
+          <select id="type" aria-label="类型">
+            <option value="">全部类型</option>
+            <option value="screen">整屏</option>
+            <option value="module">模块</option>
+            <option value="icon">图标</option>
+            <option value="FRAME">画板</option>
+            <option value="COMPONENT_SET">组件集</option>
+            <option value="COMPONENT">组件</option>
+            <option value="SECTION">分区</option>
+            <option value="layer">所有图层</option>
+          </select>
+        </div>
+        <div class="meta">
+          <span id="count"></span
+          ><label><input type="checkbox" id="showHidden" />包含隐藏层</label>
+        </div>
+        <div id="list" class="scroller" aria-label="资源列表"></div>
+      </aside>
+      <section id="preview">
+        <div class="bar">
+          <div class="trail" id="crumb"></div>
+          <div id="zoom" class="zoom">
+            <button id="minus" title="缩小" aria-label="缩小">−</button
+            ><button id="fit" title="适应窗口">适应</button
+            ><button id="plus" title="放大" aria-label="放大">+</button>
+          </div>
+        </div>
+        <div id="stage" class="scroller">
+          <div id="board" aria-live="polite">正在读取本地分区…</div>
+        </div>
+        <footer>
+          <span id="status">离线预览</span
+          ><button id="inspect">属性与图层</button>
+        </footer>
+      </section>
+      <aside id="properties">
+        <div id="summary"></div>
+        <nav class="tabs" id="detailTabs">
+          <button aria-pressed="true" data-pane="props">属性</button
+          ><button data-pane="tree">图层</button
+          ><button data-pane="links">关联</button>
+        </nav>
+        <div id="details" class="scroller"></div>
+        <div class="links">
+          <button id="copy">复制查询命令</button
+          ><a id="origin" target="_blank" rel="noopener noreferrer">Figma ↗</a>
+        </div>
+        <button id="closeInspect">收起</button>
+      </aside>
+    </main>
+    <dialog id="report">
+      <div class="dialog-title">
+        <h2>收录范围</h2>
+        <form method="dialog"><button aria-label="关闭">×</button></form>
+      </div>
+      <div id="notes"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

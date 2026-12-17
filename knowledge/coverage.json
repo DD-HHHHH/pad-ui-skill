@@ -1,0 +1,102 @@
+{
+  "pages": {
+    "drafts": {
+      "nodes": 84457,
+      "types": {
+        "SECTION": 19,
+        "COMPONENT_SET": 20,
+        "COMPONENT": 111,
+        "FRAME": 26609,
+        "TEXT": 16888,
+        "RECTANGLE": 9139,
+        "INSTANCE": 8309,
+        "VECTOR": 14287,
+        "BOOLEAN_OPERATION": 1285,
+        "GROUP": 4379,
+        "ELLIPSE": 3309,
+        "LINE": 101,
+        "CANVAS": 1
+      },
+      "hidden": 9652,
+      "expanded": 23531,
+      "variants": 105,
+      "interactions": 779
+    },
+    "components": {
+      "nodes": 3609,
+      "types": {
+        "FRAME": 983,
+        "RECTANGLE": 237,
+        "TEXT": 881,
+        "LINE": 83,
+        "ELLIPSE": 86,
+        "GROUP": 136,
+        "VECTOR": 818,
+        "COMPONENT_SET": 17,
+        "COMPONENT": 194,
+        "INSTANCE": 158,
+        "BOOLEAN_OPERATION": 15,
+        "CANVAS": 1
+      },
+      "hidden": 47,
+      "expanded": 257,
+      "variants": 192,
+      "interactions": 3
+    }
+  },
+  "counts": {
+    "drafts": 84457,
+    "components": 3609
+  },
+  "native": 64278,
+  "expanded": 23788,
+  "roots": 48,
+  "boards": {
+    "icon": 90,
+    "module": 105,
+    "screen": 198,
+    "standard": 11
+  },
+  "components": 305,
+  "componentSets": 37,
+  "entries": 767,
+  "vectorPaths": 2009,
+  "booleanOutlines": 114,
+  "emptyVectorPaths": [
+    "I144411:33499;1793:49309",
+    "I144411:33517;1793:49309"
+  ],
+  "multiColorVectors": 65,
+  "geometryBlobs": 6455,
+  "maskedNodes": 1553,
+  "unresolvedNativeSize": [
+    "141045:156935",
+    "141045:156983",
+    "141045:157186",
+    "141045:157849",
+    "141045:157883",
+    "141045:157908",
+    "141045:157933",
+    "141045:157955",
+    "141045:158045",
+    "144372:28027"
+  ],
+  "images": {
+    "bundled": 84,
+    "local-only": 15
+  },
+  "masters": {
+    "unique": 263,
+    "outsideScope": 185,
+    "instancesWithExternalMaster": 6207,
+    "instancesWithLocalMaster": 2260
+  },
+  "referencedTransitions": 782,
+  "outsideTransitionTargets": 10,
+  "scopeCheck": {
+    "excludedRootId": "142724:47123",
+    "excludedRecords": 0,
+    "unexpectedRecords": 0
+  },
+  "approval": "unreviewed"
+}

@@ -1,0 +1,439 @@
+{
+  "source_file_key": "lUJkb9uPihWaURQ6WTC9mk",
+  "pages": {
+    "drafts": {
+      "id": "59711:115883",
+      "name": "UI Design",
+      "role": "业务画板、模块和实例",
+      "types": {
+        "SECTION": 19,
+        "COMPONENT_SET": 20,
+        "COMPONENT": 111,
+        "FRAME": 26609,
+        "TEXT": 16888,
+        "RECTANGLE": 9139,
+        "INSTANCE": 8309,
+        "VECTOR": 14287,
+        "BOOLEAN_OPERATION": 1285,
+        "GROUP": 4379,
+        "ELLIPSE": 3309,
+        "LINE": 101
+      }
+    },
+    "components": {
+      "id": "144411:31425",
+      "name": "UI KIT",
+      "role": "设计规范与通用组件",
+      "types": {
+        "FRAME": 983,
+        "RECTANGLE": 237,
+        "TEXT": 881,
+        "LINE": 83,
+        "ELLIPSE": 86,
+        "GROUP": 136,
+        "VECTOR": 818,
+        "COMPONENT_SET": 17,
+        "COMPONENT": 194,
+        "INSTANCE": 158,
+        "BOOLEAN_OPERATION": 15
+      }
+    }
+  },
+  "excluded": [
+    {
+      "page_node_id": "59711:115883",
+      "node_id": "142724:47123",
+      "title": "Section 3",
+      "policy": "subtree"
+    }
+  ],
+  "targets": [
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "59971:16753",
+      "title": "组件",
+      "rows": 1905,
+      "treeSha256": "b13500813b1440ae1a9d98f390b923600e4bd2d950ea3947ae290d3bab456e1f"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "59971:17969",
+      "title": "工作台",
+      "rows": 11755,
+      "treeSha256": "85151448fa9a48d3c18942c8f2d0be1b1b9c48c86d95b23d15dbbe3a02a2cd7f"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "60136:17624",
+      "title": "Group 1741777899",
+      "rows": 430,
+      "treeSha256": "77cb713e7055e1eebeda43adb2c2e291882f2362a36c9a4c00c08b57169b666b"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "59971:25404",
+      "title": "任务列表",
+      "rows": 18440,
+      "treeSha256": "fd77fa80e460eb7f89cbaffb1911ea719d4c755e0ac8287b189f49071cca8ee5"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "59971:36219",
+      "title": "配置",
+      "rows": 11422,
+      "treeSha256": "0aad5851bcdb983148f96f96d1251c4c266cf23cba9949f786c472d95d555806"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "59971:40869",
+      "title": "标签数据",
+      "rows": 4306,
+      "treeSha256": "20d1b04ee4609beefa45150aeb5f13a5417cde41b2ec05b5b79a5cf2cce680ac"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "61493:87066",
+      "title": "数据目录",
+      "rows": 347,
+      "treeSha256": "8e0c2365cfb4cf413a5090ab69b0529973aa426888f6e181b4e9b87cad3d13d4"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "144603:26094",
+      "title": "数据目录",
+      "rows": 387,
+      "treeSha256": "854a7f79e400e9904d6320a72d6fd111842f7787e86c681eed3d637cc61fda3d"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "59971:44279",
+      "title": "异常状态提醒",
+      "rows": 1016,
+      "treeSha256": "015988f5787428eb52e165ff860f852a5ac0846e7cc5a4536a0fd90b64bfd39a"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "59971:44920",
+      "title": "弹窗",
+      "rows": 768,
+      "treeSha256": "b62a8a53967e3e1598501343a48afeca8d2f1b9f3c2cd406f6896669884566c0"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "60495:135425",
+      "title": "工作台修改",
+      "rows": 3059,
+      "treeSha256": "1c42b085a2c53d8e99d8503e9dfda329f3dad9e43cb020728b700e08d8a2771f"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "59971:43757",
+      "title": "设置",
+      "rows": 1070,
+      "treeSha256": "f2b8cdf1f75f70062c849c6d4804046ea34dce464f26d90162e9e4a4e55d4b8b"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "60495:135995",
+      "title": "任务列表修改",
+      "rows": 1979,
+      "treeSha256": "911cc8ea1db04dfab4265806998455ec3396f5b30b6d60dc1e44a12d34c1586f"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "62075:143420",
+      "title": "消息中心",
+      "rows": 8124,
+      "treeSha256": "56696563819c448a0a3cbaf0f73f317dd2af003e546e8385efa1b883e57cf5f8"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "141010:79536",
+      "title": "配置",
+      "rows": 5262,
+      "treeSha256": "90a2472d9219f20e6284c0d3c32b15fd7d3d4c4cb2a20b7d4ba68f66de3b11eb"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "141012:157397",
+      "title": "07/16 配置修改 ASW联动依赖",
+      "rows": 2197,
+      "treeSha256": "0c1b32263ff98c9860a300d02fa900625fca0a392956c6344c42a97185f1cb99"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142124:169848",
+      "title": "工作台-出车-出车收车配置",
+      "rows": 5037,
+      "treeSha256": "a28cd334c7af9d4df162dd02fcf5c2db78daf7bf2ae208eb265ddcc798f3e765"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142491:107093",
+      "title": "M",
+      "rows": 69,
+      "treeSha256": "2049dd132c1f3d116522aae8533a437c773dbbb114fbcbb6ae78691bcdb95411"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142439:90229",
+      "title": "工作台-出车-出车信息确认",
+      "rows": 282,
+      "treeSha256": "2312c218b180cbf22483985085796e0a07d7e4403c3b8d66b8b508c204993b99"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142439:91284",
+      "title": "工作台-出车-出车信息确认-更新配置弹窗",
+      "rows": 313,
+      "treeSha256": "962efdcebf7998783eaa3fa35d598ca005fe4cc5082fa1a6cf96bda67a632ab6"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142375:171005",
+      "title": "Frame 2116766475",
+      "rows": 181,
+      "treeSha256": "4f4dc4a5abe12d7336a8780f0aea90f3a99a75574e5d2e705f4d8f47b22dedd2"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142346:168133",
+      "title": "Frame 2116766473",
+      "rows": 181,
+      "treeSha256": "a3e8d0008f82088b5693e5ff61276e222886f74c4b406dccdeb1dcd32235764a"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142141:175899",
+      "title": "Frame 1741779016",
+      "rows": 174,
+      "treeSha256": "0258f97433c9ab62020f95231a96cee5470f90d19b6f5f49b56dee397418d9c9"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142346:167849",
+      "title": "Frame 1741779016",
+      "rows": 176,
+      "treeSha256": "13ab554734a0ac6508edc1f884c8e18ab2aa014e568040dfc3de8e2bfe8016c1"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142173:25858",
+      "title": "Container",
+      "rows": 19,
+      "treeSha256": "2f5e154e5133d4c50520dbedb821a4308419f38efe4d75c62f9ec50f177694be"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142173:25877",
+      "title": "Frame 2116765893",
+      "rows": 20,
+      "treeSha256": "fe325ba64779a252fb8c08707f75a5e4a6a93eec5dc676913e034a653d2d772b"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142173:25897",
+      "title": "Frame 2116765894",
+      "rows": 20,
+      "treeSha256": "3c263e7916823efed462fcf3b7ffdd77cf4c98969752cf28f1ae51976b50598c"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142148:179336",
+      "title": "配置",
+      "rows": 317,
+      "treeSha256": "9cd393e6d512fe09ffca7c4ced690be1796c531160936e1b1a2cadbc9ef415af"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142145:176885",
+      "title": "配置",
+      "rows": 281,
+      "treeSha256": "b976896ff2b856b405e48db5b8ece1c421598e884f51d64c5c7f559b918a8170"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142141:175486",
+      "title": "配置",
+      "rows": 299,
+      "treeSha256": "09c8a0938a568e106acd952605d9654dfb2c29afe54642aebb0324f10d09e830"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142124:164115",
+      "title": "配置",
+      "rows": 319,
+      "treeSha256": "0d9ac631d9063e4d1c5e8c03d1c7a35ac2c79493bcd956ac2a25dfae1b7e1731"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142167:24400",
+      "title": "Container",
+      "rows": 20,
+      "treeSha256": "c9f4d1811602cfc7ba73d718bbcbc7275917e20a6e965bd2e8fffa1c865e2eaa"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142145:177440",
+      "title": "Frame 2116765891",
+      "rows": 43,
+      "treeSha256": "618991241883af2d734d2c697794af33363774486a81d40220b5d5927fb9df35"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142145:176321",
+      "title": "Frame 1000007943",
+      "rows": 29,
+      "treeSha256": "7f23014b08b7055fbe40d612f531035ea89e4e977fc43b5d0299b3ef2b6cedbf"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142148:179948",
+      "title": "Frame 2116766457",
+      "rows": 6,
+      "treeSha256": "0d086470e85c111a89b9ec29795f5c78d54d7b6b0718ad2efd3c62283cf511fc"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "142444:98920",
+      "title": "Section 1",
+      "rows": 3882,
+      "treeSha256": "3d7fb9d07ac8690c29c0116273fae0918925ef26c51a5243e3f9b908347e647a"
+    },
+    {
+      "namespace": "drafts",
+      "page_node_id": "59711:115883",
+      "node_id": "144481:27578",
+      "title": "配置",
+      "rows": 321,
+      "treeSha256": "fc0d8efbf04e12758c7e7b762b23ac43cd9886ed880f3b1daecc864c0136fa76"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:31744",
+      "title": "5图标规范",
+      "rows": 157,
+      "treeSha256": "32c08847effe4ed9de46971af444c822f45f5d5569dd7ae87bbb6faf600e5e6c"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:31901",
+      "title": "6间距规范",
+      "rows": 51,
+      "treeSha256": "58e80466a32cd05b82d438ebd543f31eee63bff867e454972ad1038a8ec303e5"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:31952",
+      "title": "设计背景/原则",
+      "rows": 66,
+      "treeSha256": "732d81994b9eeccd3ec1648eaf655ab6f021439f94a41c62c6c7aed6a8c63844"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:32011",
+      "title": "7圆角规范",
+      "rows": 4,
+      "treeSha256": "04bd425e0eed65e330f58a18aadaadc25e66177cfb177b312bc5a268fa667197"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:32015",
+      "title": "8组件规范-1",
+      "rows": 975,
+      "treeSha256": "2afd041725e8f4bbf4b2b674d691ad38b731fc568d1b443d6669259ca8a9b4f6"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:32918",
+      "title": "8组件规范-2",
+      "rows": 858,
+      "treeSha256": "d98a67a7785f5c95bc9aa029b5a3843692dd9126f8353e0c2c04e4199cbed115"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:33679",
+      "title": "9文件管理与交付",
+      "rows": 154,
+      "treeSha256": "b06db3d3d6a8358ded641469fbb397db82c30efee074c1f2765175ca0a4925fd"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:33793",
+      "title": "3色彩规范",
+      "rows": 62,
+      "treeSha256": "129929407f76d789c386098ca7ff8ce46d3453d674e2a99376283281f0765eb7"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:33855",
+      "title": "2布局规范",
+      "rows": 259,
+      "treeSha256": "7fa4c69c13dfa6eef1af2d4dc07409204f9d4727ed8181852c181e2fd1896ae6"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:34066",
+      "title": "1尺寸规范",
+      "rows": 750,
+      "treeSha256": "6e275b7f1f8fa70cc9d0902880ed240a8544965d725c76258d7e78732d41ebb0"
+    },
+    {
+      "namespace": "components",
+      "page_node_id": "144411:31425",
+      "node_id": "144411:34303",
+      "title": "4文字规范",
+      "rows": 272,
+      "treeSha256": "27272ec53362798b7545ed6204106c427bba5f3b7ce51f92bf949596eb2ef8ba"
+    }
+  ],
+  "canvasSha256": "a3863945e0ab30c0ab1dca51402088ffd62c5b8ddb8c9c53b58d94048413c1d6",
+  "archiveSha256": "f3f29e193f3db4b42b2936eb092c6a4fc37517957dff2e6dcf1eb49a651b72da",
+  "exportedAt": "2026-12-17T02:06:10.265Z"
+}

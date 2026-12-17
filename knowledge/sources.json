@@ -1,0 +1,799 @@
+[
+  {
+    "ns": "drafts",
+    "id": "59971:16753",
+    "title": "组件",
+    "types": {
+      "SECTION": 1,
+      "COMPONENT_SET": 20,
+      "COMPONENT": 107,
+      "FRAME": 255,
+      "TEXT": 123,
+      "RECTANGLE": 843,
+      "INSTANCE": 99,
+      "VECTOR": 268,
+      "BOOLEAN_OPERATION": 38,
+      "GROUP": 54,
+      "ELLIPSE": 97
+    },
+    "nodes": 1905,
+    "sha": "0a5f9455c40aae677d92a9cb268a0f6306e9af225eaa6e475948a22c124b0bf1"
+  },
+  {
+    "ns": "drafts",
+    "id": "59971:17969",
+    "title": "工作台",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 3893,
+      "VECTOR": 2175,
+      "TEXT": 2846,
+      "GROUP": 392,
+      "ELLIPSE": 292,
+      "INSTANCE": 1168,
+      "RECTANGLE": 872,
+      "BOOLEAN_OPERATION": 116
+    },
+    "nodes": 11755,
+    "sha": "3ddffa38ec3cacb4726647181945b2524b16c27066b1fd536d38f43915c80ba0"
+  },
+  {
+    "ns": "drafts",
+    "id": "60136:17624",
+    "title": "Group 1741777899",
+    "types": {
+      "GROUP": 2,
+      "FRAME": 176,
+      "TEXT": 134,
+      "INSTANCE": 29,
+      "BOOLEAN_OPERATION": 30,
+      "VECTOR": 32,
+      "ELLIPSE": 26,
+      "RECTANGLE": 1
+    },
+    "nodes": 430,
+    "sha": "317f6a450125bdc8e9baea02f052064fc705556430e4d7e62fdf4cec9fcb36f6"
+  },
+  {
+    "ns": "drafts",
+    "id": "59971:25404",
+    "title": "任务列表",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 5924,
+      "INSTANCE": 1920,
+      "TEXT": 3544,
+      "RECTANGLE": 2815,
+      "VECTOR": 2563,
+      "GROUP": 512,
+      "ELLIPSE": 927,
+      "BOOLEAN_OPERATION": 233,
+      "LINE": 1
+    },
+    "nodes": 18440,
+    "sha": "725b19352eeea30a852698f52e0352f04e6c290c81050124b7eb6e88deeed7fb"
+  },
+  {
+    "ns": "drafts",
+    "id": "59971:36219",
+    "title": "配置",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 3691,
+      "INSTANCE": 1815,
+      "VECTOR": 1531,
+      "TEXT": 2424,
+      "GROUP": 355,
+      "ELLIPSE": 474,
+      "BOOLEAN_OPERATION": 243,
+      "RECTANGLE": 885,
+      "LINE": 3
+    },
+    "nodes": 11422,
+    "sha": "56e81d8eec98ea0a83a993fc346a595a1f1c27615f6a44123d8d1e85d090bc21"
+  },
+  {
+    "ns": "drafts",
+    "id": "59971:40869",
+    "title": "标签数据",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 1538,
+      "INSTANCE": 387,
+      "TEXT": 938,
+      "RECTANGLE": 449,
+      "VECTOR": 551,
+      "GROUP": 100,
+      "ELLIPSE": 271,
+      "BOOLEAN_OPERATION": 71
+    },
+    "nodes": 4306,
+    "sha": "1af10aba79e904b435e8c4ea9c8af2f2966531e8833f3b6a98b8b4c155ad65ff"
+  },
+  {
+    "ns": "drafts",
+    "id": "61493:87066",
+    "title": "数据目录",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 124,
+      "INSTANCE": 24,
+      "TEXT": 54,
+      "RECTANGLE": 32,
+      "VECTOR": 47,
+      "GROUP": 31,
+      "BOOLEAN_OPERATION": 8,
+      "ELLIPSE": 26
+    },
+    "nodes": 347,
+    "sha": "7128c5765cac5ac40cf5f580cb6e6459ea77cf9a5c0bab55d44e28352d9e2e75"
+  },
+  {
+    "ns": "drafts",
+    "id": "144603:26094",
+    "title": "数据目录",
+    "types": {
+      "FRAME": 123,
+      "INSTANCE": 35,
+      "TEXT": 83,
+      "RECTANGLE": 48,
+      "VECTOR": 40,
+      "GROUP": 27,
+      "BOOLEAN_OPERATION": 7,
+      "ELLIPSE": 24
+    },
+    "nodes": 387,
+    "sha": "99e45b3e250f10f8c01d00f6bfc26f0f9bcb2400018bcda389ce04bb4bd77366"
+  },
+  {
+    "ns": "drafts",
+    "id": "59971:44279",
+    "title": "异常状态提醒",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 315,
+      "INSTANCE": 133,
+      "TEXT": 273,
+      "RECTANGLE": 77,
+      "VECTOR": 153,
+      "GROUP": 35,
+      "ELLIPSE": 17,
+      "BOOLEAN_OPERATION": 12
+    },
+    "nodes": 1016,
+    "sha": "a23c9f08aada97a23a9d2c77a5c3c4beeb61681a8f3ea06ee57762912c2747e3"
+  },
+  {
+    "ns": "drafts",
+    "id": "59971:44920",
+    "title": "弹窗",
+    "types": {
+      "SECTION": 1,
+      "RECTANGLE": 56,
+      "FRAME": 371,
+      "TEXT": 231,
+      "INSTANCE": 42,
+      "BOOLEAN_OPERATION": 7,
+      "VECTOR": 48,
+      "GROUP": 8,
+      "ELLIPSE": 4
+    },
+    "nodes": 768,
+    "sha": "2d5a6a2e5e5bf91201c76d0f95461cce201eea6fdcdd013b7491ba5bf76d48e1"
+  },
+  {
+    "ns": "drafts",
+    "id": "60495:135425",
+    "title": "工作台修改",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 969,
+      "VECTOR": 488,
+      "TEXT": 702,
+      "GROUP": 95,
+      "ELLIPSE": 102,
+      "INSTANCE": 343,
+      "RECTANGLE": 327,
+      "LINE": 5,
+      "BOOLEAN_OPERATION": 27
+    },
+    "nodes": 3059,
+    "sha": "7aacf7c059b5e6a02ff48e7c2d100dd8284e7c82276798e7e9db0e3b57769795"
+  },
+  {
+    "ns": "drafts",
+    "id": "59971:43757",
+    "title": "设置",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 364,
+      "ELLIPSE": 53,
+      "TEXT": 211,
+      "INSTANCE": 165,
+      "RECTANGLE": 74,
+      "VECTOR": 149,
+      "GROUP": 30,
+      "BOOLEAN_OPERATION": 23
+    },
+    "nodes": 1070,
+    "sha": "28fed29d618c942d117754447568e5aa7ee96ef29cd160f8585c2bce14da970e"
+  },
+  {
+    "ns": "drafts",
+    "id": "60495:135995",
+    "title": "任务列表修改",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 605,
+      "INSTANCE": 180,
+      "TEXT": 379,
+      "RECTANGLE": 314,
+      "GROUP": 58,
+      "ELLIPSE": 104,
+      "VECTOR": 305,
+      "BOOLEAN_OPERATION": 32,
+      "LINE": 1
+    },
+    "nodes": 1979,
+    "sha": "421f843c809e7380a444a1d8023ecd099851d5930c683a68d0553ad39e5fabf6"
+  },
+  {
+    "ns": "drafts",
+    "id": "62075:143420",
+    "title": "消息中心",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 2307,
+      "VECTOR": 1795,
+      "TEXT": 1123,
+      "GROUP": 1280,
+      "ELLIPSE": 404,
+      "INSTANCE": 366,
+      "RECTANGLE": 633,
+      "LINE": 74,
+      "BOOLEAN_OPERATION": 141
+    },
+    "nodes": 8124,
+    "sha": "9cb9f4f83fe907c4aae6cda7a67bbac8d47e9b50a5bd12fcc0066298b3e241fd"
+  },
+  {
+    "ns": "drafts",
+    "id": "141010:79536",
+    "title": "配置",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 1622,
+      "GROUP": 434,
+      "VECTOR": 812,
+      "TEXT": 1074,
+      "INSTANCE": 499,
+      "RECTANGLE": 582,
+      "BOOLEAN_OPERATION": 99,
+      "ELLIPSE": 128,
+      "LINE": 11
+    },
+    "nodes": 5262,
+    "sha": "af183e2c68cca55c8e1347e1a8d803b07acd320258ee20a827354ab3aae3c2d4"
+  },
+  {
+    "ns": "drafts",
+    "id": "141012:157397",
+    "title": "07/16 配置修改 ASW联动依赖",
+    "types": {
+      "SECTION": 1,
+      "FRAME": 931,
+      "INSTANCE": 234,
+      "GROUP": 65,
+      "ELLIPSE": 7,
+      "TEXT": 591,
+      "VECTOR": 322,
+      "RECTANGLE": 46
+    },
+    "nodes": 2197,
+    "sha": "b5b76b67824db135c1d8cd1e42fd6ddf427796a1f601a6eeb3fd187a72c0ef11"
+  },
+  {
+    "ns": "drafts",
+    "id": "142124:169848",
+    "title": "工作台-出车-出车收车配置",
+    "types": {
+      "SECTION": 3,
+      "FRAME": 1718,
+      "VECTOR": 886,
+      "TEXT": 1080,
+      "INSTANCE": 441,
+      "GROUP": 284,
+      "RECTANGLE": 408,
+      "ELLIPSE": 135,
+      "BOOLEAN_OPERATION": 79,
+      "COMPONENT": 2,
+      "LINE": 1
+    },
+    "nodes": 5037,
+    "sha": "28858f9bd01f277e534c0cce179f8ec9131e4487d8302183acf6d97824929bb3"
+  },
+  {
+    "ns": "drafts",
+    "id": "142491:107093",
+    "title": "M",
+    "types": {
+      "FRAME": 30,
+      "TEXT": 20,
+      "INSTANCE": 4,
+      "BOOLEAN_OPERATION": 1,
+      "VECTOR": 1,
+      "COMPONENT": 1,
+      "GROUP": 4,
+      "ELLIPSE": 8
+    },
+    "nodes": 69,
+    "sha": "d30e67a8596052d6d335b3455ca9fd9909ed4d19b779311ab68e3f5cf428384e"
+  },
+  {
+    "ns": "drafts",
+    "id": "142439:90229",
+    "title": "工作台-出车-出车信息确认",
+    "types": {
+      "FRAME": 97,
+      "VECTOR": 30,
+      "TEXT": 74,
+      "INSTANCE": 28,
+      "GROUP": 7,
+      "BOOLEAN_OPERATION": 10,
+      "ELLIPSE": 11,
+      "RECTANGLE": 25
+    },
+    "nodes": 282,
+    "sha": "7d3fb04c59b79330bd392e90a171df6a88a2d2a7ab2f1cd5ef183ac74f09a09d"
+  },
+  {
+    "ns": "drafts",
+    "id": "142439:91284",
+    "title": "工作台-出车-出车信息确认-更新配置弹窗",
+    "types": {
+      "FRAME": 111,
+      "VECTOR": 33,
+      "TEXT": 81,
+      "INSTANCE": 33,
+      "GROUP": 7,
+      "BOOLEAN_OPERATION": 11,
+      "ELLIPSE": 11,
+      "RECTANGLE": 26
+    },
+    "nodes": 313,
+    "sha": "fa1d7a02328e45108ed6010579760d4f98e0831dcd4a578276ca91e36fd4fe64"
+  },
+  {
+    "ns": "drafts",
+    "id": "142375:171005",
+    "title": "Frame 2116766475",
+    "types": {
+      "FRAME": 72,
+      "TEXT": 63,
+      "INSTANCE": 21,
+      "BOOLEAN_OPERATION": 6,
+      "VECTOR": 7,
+      "RECTANGLE": 12
+    },
+    "nodes": 181,
+    "sha": "964c660ee032c9fec734b9f57fcb5abb4c88c28825d6dc15fc9dce41912812dd"
+  },
+  {
+    "ns": "drafts",
+    "id": "142346:168133",
+    "title": "Frame 2116766473",
+    "types": {
+      "FRAME": 72,
+      "TEXT": 63,
+      "INSTANCE": 21,
+      "BOOLEAN_OPERATION": 6,
+      "VECTOR": 7,
+      "RECTANGLE": 12
+    },
+    "nodes": 181,
+    "sha": "0a0bc9495920a81f1cccd6337343ceca5a046a3f03fa2706452c33009f7268d5"
+  },
+  {
+    "ns": "drafts",
+    "id": "142141:175899",
+    "title": "Frame 1741779016",
+    "types": {
+      "FRAME": 69,
+      "TEXT": 59,
+      "INSTANCE": 21,
+      "BOOLEAN_OPERATION": 6,
+      "VECTOR": 7,
+      "RECTANGLE": 12
+    },
+    "nodes": 174,
+    "sha": "427c58686d89082c63bda15607c484c006153e6aea9c66a48dca931eb950433f"
+  },
+  {
+    "ns": "drafts",
+    "id": "142346:167849",
+    "title": "Frame 1741779016",
+    "types": {
+      "FRAME": 65,
+      "TEXT": 59,
+      "INSTANCE": 21,
+      "BOOLEAN_OPERATION": 6,
+      "VECTOR": 7,
+      "GROUP": 2,
+      "ELLIPSE": 4,
+      "RECTANGLE": 12
+    },
+    "nodes": 176,
+    "sha": "9895acc03b3b3ca9988e49c11128b8bd2c4c17580b00815b912aa388d2c78a27"
+  },
+  {
+    "ns": "drafts",
+    "id": "142173:25858",
+    "title": "Container",
+    "types": {
+      "FRAME": 9,
+      "GROUP": 1,
+      "ELLIPSE": 3,
+      "TEXT": 6
+    },
+    "nodes": 19,
+    "sha": "e8d0719b98ab478502076e158c87b44fde33ac1cec999c9dabf28b42c3ac8baf"
+  },
+  {
+    "ns": "drafts",
+    "id": "142173:25877",
+    "title": "Frame 2116765893",
+    "types": {
+      "FRAME": 10,
+      "GROUP": 1,
+      "ELLIPSE": 3,
+      "TEXT": 6
+    },
+    "nodes": 20,
+    "sha": "a14b9e89181697489cb420d44999fe11f2ba3ef2cba33e717255a48f61716a3d"
+  },
+  {
+    "ns": "drafts",
+    "id": "142173:25897",
+    "title": "Frame 2116765894",
+    "types": {
+      "FRAME": 10,
+      "GROUP": 1,
+      "ELLIPSE": 3,
+      "TEXT": 6
+    },
+    "nodes": 20,
+    "sha": "174d8639ffa0218434671100f3c51998a6b475fb0e8aa8b2e174b45d0ccc86a8"
+  },
+  {
+    "ns": "drafts",
+    "id": "142148:179336",
+    "title": "配置",
+    "types": {
+      "FRAME": 110,
+      "VECTOR": 37,
+      "TEXT": 63,
+      "INSTANCE": 29,
+      "GROUP": 17,
+      "RECTANGLE": 41,
+      "BOOLEAN_OPERATION": 10,
+      "ELLIPSE": 10
+    },
+    "nodes": 317,
+    "sha": "c4c7e789e9570c05ae71cc71393c32d718cf0600aec7a9ad0d95faf60d273e1e"
+  },
+  {
+    "ns": "drafts",
+    "id": "142145:176885",
+    "title": "配置",
+    "types": {
+      "FRAME": 90,
+      "VECTOR": 35,
+      "TEXT": 51,
+      "INSTANCE": 26,
+      "GROUP": 17,
+      "RECTANGLE": 41,
+      "BOOLEAN_OPERATION": 10,
+      "ELLIPSE": 10,
+      "COMPONENT": 1
+    },
+    "nodes": 281,
+    "sha": "db3f67dd1affddf875a1b96caa6faf183dbd6103f2a97d166aeac9d964d7a7d9"
+  },
+  {
+    "ns": "drafts",
+    "id": "142141:175486",
+    "title": "配置",
+    "types": {
+      "FRAME": 96,
+      "VECTOR": 40,
+      "TEXT": 49,
+      "INSTANCE": 24,
+      "GROUP": 23,
+      "BOOLEAN_OPERATION": 12,
+      "ELLIPSE": 13,
+      "RECTANGLE": 42
+    },
+    "nodes": 299,
+    "sha": "864a5b822d3fec3158c2ed125e5d937fac1b0bf47e53beda351906e86aab9cd9"
+  },
+  {
+    "ns": "drafts",
+    "id": "142124:164115",
+    "title": "配置",
+    "types": {
+      "FRAME": 101,
+      "VECTOR": 46,
+      "TEXT": 55,
+      "INSTANCE": 24,
+      "GROUP": 29,
+      "RECTANGLE": 44,
+      "BOOLEAN_OPERATION": 10,
+      "ELLIPSE": 10
+    },
+    "nodes": 319,
+    "sha": "dab591ed9f813fb2d1469008e8131fec8e81e3c7d0f0870839da948ed6a9dfd0"
+  },
+  {
+    "ns": "drafts",
+    "id": "142167:24400",
+    "title": "Container",
+    "types": {
+      "FRAME": 11,
+      "TEXT": 7,
+      "INSTANCE": 1,
+      "VECTOR": 1
+    },
+    "nodes": 20,
+    "sha": "bbdc1210bae58faa2106d0c77b213cb5b4fb24054eb1d30fd6f4a3f2dd57ce12"
+  },
+  {
+    "ns": "drafts",
+    "id": "142145:177440",
+    "title": "Frame 2116765891",
+    "types": {
+      "FRAME": 13,
+      "INSTANCE": 2,
+      "GROUP": 8,
+      "VECTOR": 10,
+      "RECTANGLE": 2,
+      "TEXT": 8
+    },
+    "nodes": 43,
+    "sha": "5def2ebfed9a7cf067dcc7a7a5a1c86dd66de4b5459daeb62c0ffa6967fd146e"
+  },
+  {
+    "ns": "drafts",
+    "id": "142145:176321",
+    "title": "Frame 1000007943",
+    "types": {
+      "FRAME": 5,
+      "TEXT": 2,
+      "GROUP": 2,
+      "VECTOR": 9,
+      "ELLIPSE": 11
+    },
+    "nodes": 29,
+    "sha": "cc195f760ff3664df2462c44b36264c3c9078e7bd4edf7efdc797a15ff4445be"
+  },
+  {
+    "ns": "drafts",
+    "id": "142148:179948",
+    "title": "Frame 2116766457",
+    "types": {
+      "FRAME": 1,
+      "GROUP": 1,
+      "VECTOR": 3,
+      "TEXT": 1
+    },
+    "nodes": 6,
+    "sha": "e031b5e8814b1c914b3caf169fefde55eccee3373d27d59930ea1ba799873883"
+  },
+  {
+    "ns": "drafts",
+    "id": "142444:98920",
+    "title": "Section 1",
+    "types": {
+      "SECTION": 2,
+      "FRAME": 600,
+      "VECTOR": 1812,
+      "TEXT": 359,
+      "GROUP": 476,
+      "ELLIPSE": 87,
+      "INSTANCE": 159,
+      "RECTANGLE": 356,
+      "LINE": 5,
+      "BOOLEAN_OPERATION": 26
+    },
+    "nodes": 3882,
+    "sha": "93a133a6f323012bea9ad1041c70501b8d5b46f556ee0191f362e6901d268d5d"
+  },
+  {
+    "ns": "drafts",
+    "id": "144481:27578",
+    "title": "配置",
+    "types": {
+      "FRAME": 111,
+      "VECTOR": 37,
+      "TEXT": 46,
+      "GROUP": 21,
+      "ELLIPSE": 34,
+      "INSTANCE": 15,
+      "RECTANGLE": 52,
+      "BOOLEAN_OPERATION": 5
+    },
+    "nodes": 321,
+    "sha": "6b076667393f8a8de117267e1726d1f224478226caac328be78da53fa96b9e56"
+  },
+  {
+    "ns": "components",
+    "id": "144411:31744",
+    "title": "5图标规范",
+    "types": {
+      "FRAME": 48,
+      "RECTANGLE": 20,
+      "TEXT": 45,
+      "LINE": 10,
+      "ELLIPSE": 17,
+      "GROUP": 1,
+      "VECTOR": 16
+    },
+    "nodes": 157,
+    "sha": "b8478e81af56e2d1618e7561c8511ceef63db9ddd043d40c5293555b16695519"
+  },
+  {
+    "ns": "components",
+    "id": "144411:31901",
+    "title": "6间距规范",
+    "types": {
+      "FRAME": 18,
+      "RECTANGLE": 1,
+      "TEXT": 17,
+      "LINE": 15
+    },
+    "nodes": 51,
+    "sha": "51bacd642a72ebeb30f919c04504600cdd6a04e7b954687fa5fff12c3df6a2b9"
+  },
+  {
+    "ns": "components",
+    "id": "144411:31952",
+    "title": "设计背景/原则",
+    "types": {
+      "FRAME": 33,
+      "RECTANGLE": 1,
+      "TEXT": 19,
+      "LINE": 1,
+      "ELLIPSE": 12
+    },
+    "nodes": 66,
+    "sha": "a308b4d12eec6f8b56de0858d8cdf270ac550784dd1466ea724ce5e263f57695"
+  },
+  {
+    "ns": "components",
+    "id": "144411:32011",
+    "title": "7圆角规范",
+    "types": {
+      "FRAME": 1,
+      "RECTANGLE": 1,
+      "TEXT": 2
+    },
+    "nodes": 4,
+    "sha": "b2195ec5e993355b949a5bf47d7d76ce2267253661485f9888f2b5f2659d277b"
+  },
+  {
+    "ns": "components",
+    "id": "144411:32015",
+    "title": "8组件规范-1",
+    "types": {
+      "FRAME": 438,
+      "RECTANGLE": 49,
+      "TEXT": 248,
+      "LINE": 21,
+      "ELLIPSE": 11,
+      "COMPONENT_SET": 4,
+      "COMPONENT": 43,
+      "INSTANCE": 53,
+      "VECTOR": 101,
+      "GROUP": 2,
+      "BOOLEAN_OPERATION": 5
+    },
+    "nodes": 975,
+    "sha": "a748f2beec5fa637625748270d219ec13e0e45a0809f7397152a38c5134cf3a7"
+  },
+  {
+    "ns": "components",
+    "id": "144411:32918",
+    "title": "8组件规范-2",
+    "types": {
+      "FRAME": 184,
+      "RECTANGLE": 30,
+      "TEXT": 254,
+      "LINE": 13,
+      "GROUP": 7,
+      "COMPONENT_SET": 13,
+      "COMPONENT": 151,
+      "VECTOR": 133,
+      "INSTANCE": 49,
+      "ELLIPSE": 18,
+      "BOOLEAN_OPERATION": 6
+    },
+    "nodes": 858,
+    "sha": "c0f552ef44ae4ab8d0d51833b80e7ea9b7c1c0b0d1c578b581a4871225253f8e"
+  },
+  {
+    "ns": "components",
+    "id": "144411:33679",
+    "title": "9文件管理与交付",
+    "types": {
+      "FRAME": 20,
+      "RECTANGLE": 23,
+      "TEXT": 26,
+      "LINE": 1,
+      "ELLIPSE": 4,
+      "INSTANCE": 40,
+      "VECTOR": 40
+    },
+    "nodes": 154,
+    "sha": "7ba09930679f0bac825afc17745a2e95509d088a5b85465548378a2ab59dc8b1"
+  },
+  {
+    "ns": "components",
+    "id": "144411:33793",
+    "title": "3色彩规范",
+    "types": {
+      "FRAME": 30,
+      "RECTANGLE": 13,
+      "TEXT": 18,
+      "LINE": 1
+    },
+    "nodes": 62,
+    "sha": "b1c3cfa4152aad5e58ff83aca0d7fdbea485159f6153029b1ada5e7c9ecae7cf"
+  },
+  {
+    "ns": "components",
+    "id": "144411:33855",
+    "title": "2布局规范",
+    "types": {
+      "FRAME": 88,
+      "RECTANGLE": 15,
+      "TEXT": 43,
+      "LINE": 11,
+      "ELLIPSE": 14,
+      "INSTANCE": 12,
+      "GROUP": 10,
+      "VECTOR": 66
+    },
+    "nodes": 259,
+    "sha": "125f81f449322fbf42bd5b670007be65d068354a7837fb179f172968f162d1ae"
+  },
+  {
+    "ns": "components",
+    "id": "144411:34066",
+    "title": "1尺寸规范",
+    "types": {
+      "FRAME": 45,
+      "RECTANGLE": 83,
+      "TEXT": 32,
+      "LINE": 4,
+      "GROUP": 116,
+      "VECTOR": 462,
+      "INSTANCE": 4,
+      "BOOLEAN_OPERATION": 4
+    },
+    "nodes": 750,
+    "sha": "a6d8d5d4cea8c9f1aee6ec4c9d2834c81e5f5cba46de4ff204cbd8dabdce2853"
+  },
+  {
+    "ns": "components",
+    "id": "144411:34303",
+    "title": "4文字规范",
+    "types": {
+      "FRAME": 78,
+      "RECTANGLE": 1,
+      "TEXT": 177,
+      "LINE": 6,
+      "ELLIPSE": 10
+    },
+    "nodes": 272,
+    "sha": "464f0b8341154d6da20066cf486bbc354049a9095e26447f5a99c10c9adae32d"
+  }
+]
