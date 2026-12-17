@@ -87,7 +87,7 @@ def project():
     return dict(
         revision=meta["edition"],
         fileKey=meta["source"]["figma_file_key"],
-        pages=PAGES,
+        pages={ns:list(info) for ns,info in PAGES.items()},
         coverage=read("knowledge/coverage.json"),
         aliases=read("knowledge/aliases.json"),
         sources=read("knowledge/sources.json"),
