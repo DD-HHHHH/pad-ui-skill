@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pad design plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "outputs",
+    "layout",
+    "components",
+    "blockers",
+    "edition",
+    "fileKey"
+  ],
+  "properties": {
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "figma",
+          "react",
+          "vue",
+          "html"
+        ]
+      }
+    },
+    "layout": {
+      "$ref": "#/$defs/source"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source",
+          "state",
+          "businessSlots",
+          "variant"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "businessSlots": {
+            "type": "object",
+            "propertyNames": {
+              "not": {
+                "enum": [
+                  "__proto__",
+                  "constructor",
+                  "prototype"
+                ]
+              }
+            }
+          },
+          "variant": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "blockers": {
+      "const": []
+    },
+    "edition": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "fileKey": {
+      "const": "lUJkb9uPihWaURQ6WTC9mk"
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespace",
+        "nodeId",
+        "approval",
+        "evidence",
+        "page",
+        "recordSha256"
+      ],
+      "properties": {
+        "namespace": {
+          "enum": [
+            "drafts",
+            "components"
+          ]
+        },
+        "nodeId": {
+          "type": "string",
+          "pattern": "^[0-9]+:[0-9]+$"
+        },
+        "approval": {
+          "const": "approved"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "enum": [
+            "59711:115883",
+            "144411:31425"
+          ]
+        },
+        "recordSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "namespace": {
+              "const": "drafts"
+            },
+            "page": {
+              "const": "59711:115883"
+            }
+          }
+        },
+        {
+          "properties": {
+            "namespace": {
+              "const": "components"
+            },
+            "page": {
+              "const": "144411:31425"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -24,6 +24,8 @@ python tools/one_shot.py examples/pad-prototype.html .private/demo-01 --cases ex
 
 查看 `.private/demo-01/design.html` 和 `delivery.json`。浏览器回放结果与人工确认的范围分别记录，未确认的映射需按[验收清单](validation/acceptance.md)复查。用户原型、截图和审批资料请保留在本地。
 
+已有正式审核资料时，可按[跨端复用协议](core/design-protocol.md)生成同源的 Figma 计划和 React、Vue、HTML 组件模型。日常走查无需准备审批包。
+
 ## 离线浏览与查询
 
 下载整个仓库，打开 `knowledge/index.html` 可按中文标题和节点 ID 搜索、查看画板、检查实例并反查母版。查询原始图层使用 Python 3.10 及以上版本。

@@ -1,0 +1,46 @@
+{
+  "edition": "799329d708030d7a485d274f0e68024385de50084b0a6d3d8fa8629b0bd0de66",
+  "reviewedBy": "",
+  "evidence": {
+    "padAllBoardsVerified": "",
+    "padComponentsVerified": "",
+    "nativeFigmaRuntimeVerified": "",
+    "authorizedDistribution": "",
+    "allRequiredFontsAvailable": "",
+    "originalVisualRegressionPassed": "",
+    "originalInteractionTestsPassed": "",
+    "crossProjectReusePassed": ""
+  },
+  "padAllBoardsVerified": false,
+  "padComponentsVerified": false,
+  "nativeFigmaRuntimeVerified": false,
+  "authorizedDistribution": false,
+  "allRequiredFontsAvailable": false,
+  "originalVisualRegressionPassed": false,
+  "originalInteractionTestsPassed": false,
+  "crossProjectReusePassed": false,
+  "artboards": {
+    "required": 404,
+    "verified": 0,
+    "ids": [],
+    "evidence": ""
+  },
+  "components": {
+    "required": 305,
+    "verified": 0,
+    "ids": [],
+    "evidence": ""
+  },
+  "variants": {
+    "required": 297,
+    "verified": 0,
+    "ids": [],
+    "evidence": ""
+  },
+  "pageTemplates": {
+    "required": 198,
+    "verified": 0,
+    "ids": [],
+    "evidence": ""
+  }
+}
