@@ -70,6 +70,30 @@
         ] || "none",
     };
   }
+  // SVG has no angular gradient primitive. Evaluate the source paint in its
+  // own unit square, not the bounding box of the visible arc.
+  const angularCache = new Map();
+  function angularPaint(p, w, h) {
+    const key = JSON.stringify([p, w, h]);
+    if (angularCache.has(key)) return angularCache.get(key);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.min(1024, Math.max(8, Math.ceil(w * 2)));
+    canvas.height = Math.min(1024, Math.max(8, Math.ceil(h * 2)));
+    const ctx = canvas.getContext("2d");
+    const [[a, b, c], [d, e, f]] = inverse(p.gradientTransform);
+    ctx.scale(canvas.width, canvas.height);
+    ctx.transform(a, d, b, e, c, f);
+    const gradient = ctx.createConicGradient(0, 0.5, 0.5);
+    for (const stop of p.gradientStops)
+      gradient.addColorStop(stop.position, color(stop.color, p.opacity));
+    ctx.fillStyle = gradient;
+    ctx.fillRect(-100, -100, 200, 200);
+    const src = canvas.toDataURL();
+    if (angularCache.size >= 48)
+      angularCache.delete(angularCache.keys().next().value);
+    angularCache.set(key, src);
+    return src;
+  }
   let serial = 0;
   function draw(data, root, card = false) {
     const { nodes, paths, outlines, images } = data;
@@ -92,6 +116,22 @@
       if (!p) return "none";
       if (p.type === "SOLID") return color(p.color, p.opacity);
       const uid = id();
+      if (p.type === "GRADIENT_ANGULAR") {
+        const pattern = el(defs, "pattern", {
+          id: uid,
+          patternUnits: "userSpaceOnUse",
+          width: w,
+          height: h,
+          "data-paint": "angular",
+        });
+        el(pattern, "image", {
+          width: w,
+          height: h,
+          preserveAspectRatio: "none",
+          href: angularPaint(p, w, h),
+        });
+        return ref(uid);
+      }
       if (p.type.startsWith("GRADIENT")) {
         const radial = p.type !== "GRADIENT_LINEAR";
         const g = el(defs, radial ? "radialGradient" : "linearGradient", {
@@ -164,6 +204,18 @@
     function shape(g, n, attrs = {}, mode = "fill") {
       const { s, w, h, kind } = n;
       const outline = outlines[s.outlineHash];
+      const exact = data.contours?.[s.contour]?.[mode];
+      if (exact) {
+        for (const path of exact)
+          el(g, "path", {
+            d: path.data,
+            "data-contour": mode,
+            "fill-rule": path.windingRule === "EVENODD" ? "evenodd" : "nonzero",
+            "clip-rule": path.windingRule === "EVENODD" ? "evenodd" : "nonzero",
+            ...attrs,
+          });
+        return;
+      }
       if (outline || kind === "VECTOR") {
         for (const path of (outline ? outline[mode] : paths[s.pathsHash]) ||
           []) {
@@ -187,12 +239,12 @@
             startY = h / 2 + (h / 2) * Math.sin(start);
           const pt = (a, t) =>
             `${w / 2 + ((t * w) / 2) * Math.cos(a)} ${h / 2 + ((t * h) / 2) * Math.sin(a)}`;
-          const big =
-            (end - start + Math.PI * 2) % (Math.PI * 2) > Math.PI ? 1 : 0;
-          let d = `M${startX} ${startY} A${w / 2} ${h / 2} 0 ${big} 1 ${pt(end, 1)}`;
-          if (r > 0)
-            d += ` L${pt(end, r)} A${(r * w) / 2} ${(r * h) / 2} 0 ${big} 0 ${pt(start, r)} Z`;
-          else if (mode !== "stroke") d += ` L${w / 2} ${h / 2} Z`;
+          const big = Math.abs(end - start) > Math.PI ? 1 : 0;
+          const sweep = end > start ? 1 : 0;
+          let d = `M${startX} ${startY} A${w / 2} ${h / 2} 0 ${big} ${sweep} ${pt(end, 1)}`;
+          if (r > 0 && r < 1)
+            d += ` L${pt(end, r)} A${(r * w) / 2} ${(r * h) / 2} 0 ${big} ${1 - sweep} ${pt(start, r)} Z`;
+          else if (r !== 1 && mode !== "stroke") d += ` L${w / 2} ${h / 2} Z`;
           el(g, "path", { d, ...attrs });
         } else
           el(g, "ellipse", {
@@ -284,8 +336,19 @@
         shape(g, n, { fill: paint(p, w, h) }, "stroke");
         return;
       }
+      const exact = data.contours?.[s.contour];
+      if (exact?.stroke) {
+        let clip;
+        if (s.strokeAlign === "INSIDE" && exact.fill && n.kind !== "LINE") {
+          const key = id();
+          shape(el(defs, "clipPath", { id: key }), n);
+          clip = ref(key);
+        }
+        shape(g, n, { fill: paint(p, w, h), "clip-path": clip }, "stroke");
+        return;
+      }
       const col = paint(p, w, h),
-        sw = Number(s.strokeWeight) || 1;
+        sw = typeof s.strokeWeight === "number" ? s.strokeWeight : 1;
       const edges = [
         s.strokeTopWeight,
         s.strokeRightWeight,
@@ -305,6 +368,26 @@
         edges.forEach((width, j) => {
           if (width > 0)
             el(g, "line", {
+              transform:
+                "translate(" +
+                ([0, -1, 0, 1][j] *
+                  (s.strokeAlign === "INSIDE"
+                    ? 1
+                    : s.strokeAlign === "OUTSIDE"
+                      ? -1
+                      : 0) *
+                  width) /
+                  2 +
+                " " +
+                ([1, 0, -1, 0][j] *
+                  (s.strokeAlign === "INSIDE"
+                    ? 1
+                    : s.strokeAlign === "OUTSIDE"
+                      ? -1
+                      : 0) *
+                  width) /
+                  2 +
+                ")",
               x1: points[j][0],
               y1: points[j][1],
               x2: points[(j + 1) % 4][0],
@@ -316,7 +399,9 @@
         return;
       }
       const inset =
-        s.strokeAlign === "INSIDE" && !["LINE", "VECTOR"].includes(n.kind);
+        s.strokeAlign === "INSIDE" &&
+        !["LINE", "VECTOR"].includes(n.kind) &&
+        s.arcData?.innerRadius !== 1;
       let clip;
       if (inset) {
         const key = id();
@@ -338,6 +423,77 @@
         "stroke",
       );
     }
+    function outlineShadow(group, n, fx) {
+      // With showShadowBehindNode=false the shadow is cast by the outline,
+      // then the *entire* covered area is subtracted even for translucent fills.
+      const key = id();
+      const margin = Math.ceil(
+        fx.radius * 2 +
+          Math.abs(fx.offset.x) +
+          Math.abs(fx.offset.y) +
+          Math.abs(fx.spread || 0) +
+          2,
+      );
+      const filter = el(defs, "filter", {
+        id: key,
+        filterUnits: "userSpaceOnUse",
+        "color-interpolation-filters": "sRGB",
+        x: -margin,
+        y: -margin,
+        width: n.w + margin * 2,
+        height: n.h + margin * 2,
+      });
+      if (fx.spread)
+        el(filter, "feMorphology", {
+          in: "SourceAlpha",
+          operator: fx.spread > 0 ? "dilate" : "erode",
+          radius: Math.abs(fx.spread),
+        });
+      el(filter, "feGaussianBlur", { stdDeviation: fx.radius / 2 });
+      el(filter, "feOffset", {
+        dx: fx.offset.x,
+        dy: fx.offset.y,
+        result: "offset",
+      });
+      el(filter, "feComposite", {
+        in: "offset",
+        in2: "SourceAlpha",
+        operator: "out",
+        result: "outside",
+      });
+      el(filter, "feFlood", {
+        "flood-color": color(fx.color),
+        result: "shade",
+      });
+      el(filter, "feComposite", {
+        in: "shade",
+        in2: "outside",
+        operator: "in",
+      });
+      const cast = el(group, "g", {
+        filter: ref(key),
+        "pointer-events": "none",
+      });
+      shape(cast, n, { fill: "#000" });
+    }
+    function bitmap(g, n, p) {
+      // Avoid rasterizing a scaled image twice through an SVG pattern.
+      const key = id(),
+        { w, h } = n;
+      shape(el(defs, "clipPath", { id: key }), n);
+      const wrapper = el(g, "g", { "clip-path": ref(key) });
+      const img = el(wrapper, "image", {
+        href: images[p.imageHash],
+        width: w,
+        height: h,
+        opacity: p.opacity,
+        preserveAspectRatio:
+          p.scaleMode === "FIT" ? "xMidYMid meet" : "xMidYMid slice",
+      });
+      img.addEventListener("error", () => {
+        svg.dataset.error = String(p.imageHash);
+      });
+    }
     function render(parent, n, main = false) {
       if (!main && n.off) return;
       const { s, kind, w, h } = n;
@@ -354,12 +510,55 @@
         "data-layer": n.id,
       });
       seen.set(n.id, g);
+      const filters = [];
       for (const effect of list(s.effects)) {
+        if (
+          effect.type === "BACKGROUND_BLUR" &&
+          !card &&
+          w > 0 &&
+          h > 0 &&
+          effect.radius > 0 &&
+          kind !== "GROUP"
+        ) {
+          const key = id();
+          shape(el(defs, "clipPath", { id: key }), n);
+          const layer = el(g, "foreignObject", {
+            width: w,
+            height: h,
+            "clip-path": ref(key),
+            "pointer-events": "none",
+          });
+          const glass = document.createElement("div");
+          Object.assign(glass.style, {
+            width: "100%",
+            height: "100%",
+            backdropFilter: "blur(" + effect.radius / 2 + "px)",
+          });
+          layer.append(glass);
+          continue;
+        }
+        if (
+          effect.type === "DROP_SHADOW" &&
+          !card &&
+          !effect.showShadowBehindNode &&
+          ["FRAME", "RECTANGLE", "INSTANCE", "ELLIPSE", "COMPONENT"].includes(
+            kind,
+          ) &&
+          list(s.fills).some((p) => p.type !== "IMAGE") &&
+          w > 0 &&
+          h > 0
+        ) {
+          outlineShadow(g, n, effect);
+          continue;
+        }
         if (effect.type === "DROP_SHADOW" && effect.radius <= 40 && !card)
-          g.style.filter = `drop-shadow(${effect.offset.x}px ${effect.offset.y}px ${effect.radius / 2}px ${color(effect.color)})`;
+          filters.push(
+            `drop-shadow(${effect.offset.x}px ${effect.offset.y}px ${effect.radius / 2}px ${color(effect.color)})`,
+          );
         if (effect.type === "LAYER_BLUR" && !card)
-          g.style.filter = `blur(${effect.radius / 2}px)`;
+          filters.push(`blur(${effect.radius / 2}px)`);
       }
+      if (filters.length) g.style.filter = filters.join(" ");
       if (kind === "TEXT") {
         write(g, n);
         return;
@@ -377,7 +576,16 @@
               });
           });
         } else
-          for (const f of list(s.fills)) shape(g, n, { fill: paint(f, w, h) });
+          for (const f of list(s.fills)) {
+            if (
+              f.type === "IMAGE" &&
+              images[f.imageHash] &&
+              !f.rotation &&
+              ["FIT", "FILL"].includes(f.scaleMode)
+            )
+              bitmap(g, n, f);
+            else shape(g, n, { fill: paint(f, w, h) });
+          }
       }
       if (n.children.length && !s.outlineHash) {
         let layer = g;

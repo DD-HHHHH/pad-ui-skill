@@ -4,6 +4,13 @@
 
 本仓库收录 Arena Pad 的 UI Design 和 UI KIT。48 个一级入口合计 88,066 条记录，包含两个页面、305 个组件和 37 个组件集。UI Design 中的 Section 3 已整棵排除。
 
+<p>
+  <a href="validation/previews/59971-25405.png"><img src="validation/previews/59971-25405.png" alt="任务列表与录制区的离线预览" height="405"></a>
+  <a href="validation/previews/59971-17970.png"><img src="validation/previews/59971-17970.png" alt="工作台与出车收车操作的离线预览" height="405"></a>
+</p>
+
+上图由离线资源库绘制，示例信息已脱敏。查看[与 Figma 原图的差异和复核方法](validation/visual-checks.md)。
+
 ## 使用 Skill
 
 按[完整安装说明](INSTALL.md)安装仓库根目录，在 Codex 中通过 `$pad-ui-design` 调用。保留输入的业务数据与交互，按页面、模块和组件分层查找 Pad 原稿。先检查来源和歧义，再生成单文件 HTML，逐条回放到达的状态。

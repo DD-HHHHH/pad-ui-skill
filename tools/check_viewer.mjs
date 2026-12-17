@@ -65,6 +65,34 @@ try {
     await page.locator("#summary code").textContent(),
     "I59971:25407;59971:16888",
   );
+  await page.evaluate(() => {
+    location.hash = "59971:17970";
+  });
+  await page
+    .locator('#board [data-layer="59971:18016"] path[data-contour=fill]')
+    .first()
+    .waitFor({ state: "attached" });
+  assert.ok(
+    (await page.locator("#board pattern[data-paint=angular] image").count()) >
+      0,
+  );
+  const button = page.locator('#board [data-layer="59971:18074"]');
+  const contour = await button
+    .locator("path[data-contour=fill]")
+    .first()
+    .getAttribute("d");
+  assert.match(
+    contour,
+    /C/,
+    "per-vertex corner rounding must survive projection",
+  );
+  assert.equal(await button.locator("path[data-contour=stroke]").count(), 1);
+  assert.match(
+    await page
+      .locator('#board [data-layer="I59971:18017;59971:17558"]')
+      .evaluate((n) => n.style.filter),
+    /blur.*drop-shadow/,
+  );
   assert.deepEqual(errors, []);
   console.log(
     "Offline library, ordered IDs, mixed icon, duplicate titles and instance search OK",

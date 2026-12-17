@@ -7,6 +7,7 @@ import gzip
 import json
 from pad_source import ROOT, NS, PAGES, js, master, packed, parent, read, role, stream
 from knowledge import layer_file, edition
+from viewer_geometry import Projection
 
 FIELDS = set(
     """opacity isMask maskType clipsContent fills strokes strokeWeight strokeAlign dashPattern
@@ -41,6 +42,7 @@ def clean(v):
 
 def project():
     styles = {}
+    geometry = Projection()
     rows = []
     relations = packed("knowledge/relations.json.gz")
     media = read("pad/images.json")
@@ -56,8 +58,7 @@ def project():
             style = clean(
                 {k: v for k, v in e.items() if k in FIELDS and v not in ([], None, {})}
             )
-            key = js(style)
-            index = styles.setdefault(key, len(styles))
+            geometry.collect(n, style)
             hidden = (
                 n.get("visible") is False
                 or e.get("visible") is False
@@ -77,17 +78,20 @@ def project():
                     e.get("y", 0),
                     e.get("width", 0),
                     e.get("height", 0),
-                    index,
+                    style,
                     e.get("characters"),
                     master(n),
                 ]
             )
+    contours = geometry.finish()
+    for row in rows:
+        row[9] = styles.setdefault(js(row[9]), len(styles))
     if sum(meta["counts"].values()) != len(rows):
         raise ValueError("viewer index count")
     return dict(
         revision=meta["edition"],
         fileKey=meta["source"]["figma_file_key"],
-        pages={ns:list(info) for ns,info in PAGES.items()},
+        pages={ns: list(info) for ns, info in PAGES.items()},
         coverage=read("knowledge/coverage.json"),
         aliases=read("knowledge/aliases.json"),
         sources=read("knowledge/sources.json"),
@@ -100,6 +104,7 @@ def project():
         images=urls,
         paths=packed("pad/vectors.json.gz"),
         outlines=packed("pad/outlines.json.gz"),
+        contours=contours,
     )
 
 
