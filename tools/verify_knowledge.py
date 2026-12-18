@@ -10,6 +10,7 @@ import contextlib
 import gzip
 import hashlib
 import tempfile
+from build_icons import verify_static
 from pathlib import Path
 from knowledge import (
     connect,
@@ -406,12 +407,17 @@ def verify(quick=False):
     images = media_check()
     with contextlib.closing(connect()) as c:
         counts = smoke(c, meta)
+        icons = verify_static(c)
         if quick:
-            return dict(index=counts, edition=meta["edition"])
+            return dict(index=counts, icons=icons, edition=meta["edition"])
         result = verify_records(c, s, meta, snapshot, images)
     compare_derived()
     return dict(
-        result, edition=meta["edition"], derivatives="verified", review="pending"
+        result,
+        icons=icons,
+        edition=meta["edition"],
+        derivatives="verified",
+        review="pending",
     )
 
 

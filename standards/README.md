@@ -4,6 +4,12 @@
 
 优先使用具体实例和它的覆盖值，再查该页面的当前定义、已审核标准、说明文档和统计观察。UI KIT 的控件与 UI Design 的实际用例分别记录。保留差异、缺失和不可解析项。没有审核人及其证据的记录只作为设计参考。
 
+## 应用图标
+
+在[图标目录](icons.md)中按图形、名称和源节点查找。[机器索引](icon-index.json)覆盖 90 个小画板、39 个组件变体、7 个导航图标和 1 个录制图形。129 项提供独立 SVG，另有 5 项依赖背景模糊、2 项含文字、1 项含媒体。后 8 项在离线查看器保留源图层。全部条目均已计入原稿总数。
+
+在完整仓库执行 `python tools/build_icons.py --verify` 可用离线浏览器重绘、逐图解码、检查可见像素并比对文件。`python tools/verify_knowledge.py --quick` 可在无浏览器的环境检查范围、逐个文件摘要和子图层归属。更新原稿、索引与浏览页数据后，运行 `python tools/build_icons.py` 重建派生文件。
+
 ## 九组字段
 
 `python tools/query_standard.py drafts 60120:96078 --group paint` 返回 `native` 原始设计字段及 `effective` 实际显示取值。省略 `--group` 可查看九组。`field-groups.json` 维护原生字段，`tools/query_standard.py` 维护显示字段。实例展开层可能只有显示取值。
