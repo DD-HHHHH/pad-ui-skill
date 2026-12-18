@@ -41,9 +41,9 @@ def compare(folder):
                 mismatch(i, "parent")
             if n["children"] != order[i]:
                 mismatch(i, "children")
-            if title != n["name"] and n["name"] != MASK:
-                mismatch(i, "name")
             redacted = set(masked.get(i, []))
+            if sanitize(title, redacted, "name") != n["name"] and n["name"] != MASK:
+                mismatch(i, "name")
             found = sanitize(raw, redacted)
             if "characters" in redacted:
                 found["characters"] = MASK

@@ -95,7 +95,7 @@ def join(native, resolved, order, masks):
             n = native[i]
             if parent(n) != p:
                 raise ValueError("parent mismatch " + i)
-            if n["name"] not in (title, MASK):
+            if n["name"] not in (sanitize(title, redacted, "name"), MASK):
                 # Trust the ZIP/UTF-8 string for the two private-use icon labels.
                 if not (
                     n["type"] == "VECTOR"

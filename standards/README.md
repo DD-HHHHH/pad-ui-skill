@@ -1,6 +1,6 @@
 # 设计标准与证据
 
-使用 [原稿目标](figma-link-input.json) 的页面和有序根节点作为唯一范围。[应用取值](application-token-index.json) 每一项包含命名空间、页面、源 ID、属性名、记录 SHA-256 和转换后的 CSS 值。值变动后须重新审查对应的界面与状态。
+使用 [原稿目标](figma-link-input.json) 的页面和有序根节点作为唯一范围。[入口分类](figma-link-catalog.md)逐个列出原始入口与范围，链接到[分区拆解](../pad/组件终极形态/README.md)和[源组件库](../pad/源组件库/README.md)。[应用取值](application-token-index.json) 每一项包含命名空间、页面、源 ID、属性名、记录 SHA-256 和转换后的 CSS 值。值变动后须重新审查对应的界面与状态。
 
 优先使用具体实例和它的覆盖值，再查该页面的当前定义、已审核标准、说明文档和统计观察。UI KIT 的控件与 UI Design 的实际用例分别记录。保留差异、缺失和不可解析项。没有审核人及其证据的记录只作为设计参考。
 
@@ -32,3 +32,4 @@
 2. 每个 `treeSha256` 由在线页面独立遍历取得。以 DFS 前序排列 `[nodeId, parentId, resolvedType]`，将数组按紧凑 UTF-8 JSON 编码后计算 SHA-256。导入按每棵树复核，一项移动或错序都会失败。
 3. `resource-digests.json` 固定发布版源分区及资源表。`media-allowlist.json` 和 `instance-media.json` 的键是 Figma 内容地址，值是原始字节 SHA-256。`pad/images.json` 的 `sha256` 标识实际发布字节。去除元数据时另存 `sourceSha256` 绑定原始文件。
 4. `python tools/publish_knowledge.py` 从已归档的分区重建索引、目录及应用取值，`python tools/build_viewer.py` 重建浏览页数据。源分区发生变化后，也要重新运行 `python tools/knowledge.py build`。原始文件、未脱敏导出和 SQLite 不进入 Git。
+5. `python tools/build_reference_index.py` 重建分区、组件及目录文档。使用 `python tools/build_reference_index.py --verify` 逐份检查来源、统计、文档和相对链接，并确认所有记录都归入了对应分区。

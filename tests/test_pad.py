@@ -16,6 +16,16 @@ from one_shot import execute
 
 
 class Privacy(unittest.TestCase):
+    def test_plate_only_preserves_message_and_text_run_offsets(self):
+        tags = set()
+        example = "您的车辆（沪A·12345）已结束采集"
+        row = sanitize({"name": example, "textData": {"characters": example}}, tags)
+        self.assertEqual(row["name"], "您的车辆（〔车牌〕••••）已结束采集")
+        self.assertEqual(len(row["name"]), len(example))
+        self.assertEqual(row["textData"]["characters"], row["name"])
+        self.assertEqual(tags, {"characters.vehicle", "name.vehicle"})
+        self.assertEqual(sanitize(row, set()), row)
+
     def test_mask_and_preserve_labels(self):
         tags = set()
         row = sanitize(

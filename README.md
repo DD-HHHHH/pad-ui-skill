@@ -4,6 +4,13 @@
 
 本仓库收录 Arena Pad 的 UI Design 和 UI KIT。48 个一级入口合计 88,066 条记录，包含两个页面、305 个组件和 37 个组件集。UI Design 中的 Section 3 已整棵排除。
 
+| 从哪里开始 | 可以查到什么 |
+|---|---|
+| [组件终极形态](pad/组件终极形态/README.md) | 48 份原稿拆解，按页面、分区和直属顺序排列 |
+| [源组件库](pad/源组件库/README.md) | 组件属性、布局、母版、变体及每个分区的实例示例 |
+| [任务列表](pad/组件终极形态/59971-25404.md) · [录制](pad/源组件库/59971-17194.md) · [对话框](pad/源组件库/144411-32040.md) | 从一份业务页面回查应用组件和 UI KIT 规范 |
+| [应用与设计规范](pad/设计标准.md) | Pad 设计尺寸、色值、字体、状态以及原稿使用条件 |
+
 <p>
   <a href="validation/previews/59971-25405.png"><img src="validation/previews/59971-25405.png" alt="任务列表与录制区的离线预览" height="405"></a>
   <a href="validation/previews/59971-17970.png"><img src="validation/previews/59971-17970.png" alt="工作台与出车收车操作的离线预览" height="405"></a>

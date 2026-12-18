@@ -10,8 +10,9 @@ import contextlib
 import gzip
 import hashlib
 import tempfile
-from build_icons import verify_static
 from pathlib import Path
+from build_icons import verify_static
+from import_fig import PLATE
 from knowledge import (
     connect,
     edition,
@@ -261,6 +262,7 @@ def verify_records(c, s, meta, snap, images):
                 "index identity " + i,
             )
             check(row["sha"] == h == digest(row["record"].encode()), "record SHA " + i)
+            check(not PLATE.search(row["record"]), "vehicle identifier in public record " + i)
             check(
                 bool(n.get("projection")) == i.startswith("I"),
                 "invalid projection " + i,

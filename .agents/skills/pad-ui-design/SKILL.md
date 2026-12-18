@@ -29,7 +29,7 @@ python tools/one_shot.py "/path/to/input.html" "/path/to/another-output" --cases
 
 ## 入口和权威顺序
 
-1. [48 个一级入口及有序树摘要](../../../standards/figma-link-input.json) 确定边界，[原稿目录](../../../knowledge/directory.md) 提供画板和组件定位。
+1. [48 个一级入口及有序树摘要](../../../standards/figma-link-input.json) 确定边界。先按[分类目录](../../../standards/figma-link-catalog.md)找到[组件终极形态](../../../pad/组件终极形态/README.md)中的对应页面，再查[源组件库](../../../pad/源组件库/README.md)具体变体与实例位置。[原稿目录](../../../knowledge/directory.md)保留全部画板和组件定位。
 2. [UI Design](https://www.figma.com/design/lUJkb9uPihWaURQ6WTC9mk/arena_pad?node-id=59711-115883) 对应 `drafts`，包含 37 个入口、84,456 个子节点、20 个组件集、111 个组件。排除名为 Section 3 的 `142724:47123` 及所有下级。原文件其他页面不属于本命名空间。
 3. [UI KIT](https://www.figma.com/design/lUJkb9uPihWaURQ6WTC9mk/arena_pad?node-id=144411-31425) 对应 `components`，包含 11 个入口、3,608 个子节点、17 个组件集、194 个组件。两个命名空间来自同一文件。以文件、命名空间、页面、节点 ID 和记录摘要定位。
 4. [应用标准](../../../pad/设计标准.md)、[九组标准字段](../../../standards/README.md) 和 [取值索引](../../../standards/application-token-index.json) 解释具体语义。[覆盖报告](../../../knowledge/coverage.json) 说明特殊记录、范围外引用和素材边界。

@@ -76,6 +76,12 @@ VALUE_KEYS = {
     "string",
 }
 MASK = "〔已脱敏〕"
+# Sample notifications may retain a vehicle identifier in the layer name
+# even after the displayed text changed. Keep the message and text-run offsets.
+PLATE = re.compile(
+    r"[沪京津渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼]"
+    r"[A-Z][·. -]?[0-9A-Z]{5,6}(?![0-9A-Za-z])"
+)
 
 
 def sanitize(value, redacted, field=""):
@@ -90,6 +96,9 @@ def sanitize(value, redacted, field=""):
     if isinstance(value, str) and field in VALUE_KEYS and PRIVATE.search(value):
         redacted.add(field)
         return MASK
+    if isinstance(value, str) and field in VALUE_KEYS and PLATE.search(value):
+        redacted.add(field + ".vehicle")
+        return PLATE.sub(lambda m: "〔车牌〕" + "•" * (len(m.group()) - 4), value)
     if isinstance(value, float) and not math.isfinite(value):
         return None
     return value
