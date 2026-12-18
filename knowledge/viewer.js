@@ -159,12 +159,19 @@
     element(item, "strong", total(num));
     item.append(label);
   }
+  const localPictures = new Set(data.localImages || []);
+  if (localPictures.size) {
+    document.querySelector(".brand h1 span").textContent = "本地私有";
+    $("coverage").textContent = "含私有图片 · 勿分享";
+  }
   $("coverage").onclick = () => {
     $("report").showModal();
   };
   for (const t of [
     `UI Design 的 ${total(cov.counts.drafts - 1)} 个子节点和 UI KIT 的 ${total(cov.counts.components - 1)} 个子节点全部可查。共 ${cov.roots} 个一级入口，排除 Section 3 整个分区。${total(nodes.size)} 条记录含两个页面节点和 ${total(cov.expanded)} 个实例内部图层。`,
-    `保留 ${cov.images.bundled + cov.images["local-only"]} 项图片引用。${cov.images.bundled} 项随库提供，${cov.images["local-only"]} 项只保留索引。个人信息和环境样例已脱敏。范围外的 ${cov.masters.outsideScope} 个母版仅记录引用。`,
+    localPictures.size
+      ? `含 ${localPictures.size} 项私有图片，可能含有个人或环境信息。请勿分发此目录或截图。已排除的设计图不会恢复。`
+      : `保留 ${cov.images.bundled + cov.images["local-only"]} 项图片引用。${cov.images.bundled} 项随库提供，${cov.images["local-only"]} 项只保留索引。个人信息和环境样例已脱敏。范围外的 ${cov.masters.outsideScope} 个母版仅记录引用。`,
     "预览按图层参数绘制。缺失字体、局部遮罩、混合模式、图片裁剪和渐变在浏览器中可能与 Figma 有差异。请结合源节点、实例覆盖和原稿复核。",
   ])
     element($("notes"), "p", t);
@@ -615,7 +622,11 @@
               pair(
                 box,
                 k,
-                data.images[p.imageHash] ? "库内图片" : "仅有本地索引",
+                localPictures.has(p.imageHash)
+                  ? "私有图片 · 勿分享"
+                  : data.images[p.imageHash]
+                    ? "库内图片"
+                    : "仅有本地索引",
               );
             else pair(box, k, p.type);
           }

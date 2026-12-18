@@ -39,3 +39,9 @@ python tools/verify_knowledge.py
 ```
 
 无需下载整份 Figma。原文件、个人信息及未公开的截图不随库发布。范围外母版仅保留引用，图片与覆盖边界见[知识库说明](knowledge/README.md)。
+
+## 原稿维护与原生复用
+
+[来源复核](core/full-decode-status.md) · [只读分批导出与本地图片](tools/figma-exporter/README.md) · [Figma 原生复用](packages/figma/README.md)
+
+原稿体积过大时，可一次读取一个分区，或只取回 14 张获准在本地恢复的图片。公开仓库不含这些私有图片。无需下载原稿即可安装、检索和适配可信 HTML。

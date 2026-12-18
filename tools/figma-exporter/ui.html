@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: var(--figma-color-bg, #fff);
+      color: var(--figma-color-text, #242424);
+      font:
+        13px/1.55 Inter,
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+      margin: 0;
+      padding: 20px 22px;
+    }
+    h1 {
+      font-size: 18px;
+      line-height: 26px;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    h1::before {
+      content: "";
+      width: 6px;
+      height: 18px;
+      border-radius: 6px;
+      background: #f98514;
+    }
+    p {
+      margin: 0;
+      color: var(--figma-color-text-secondary, #626872);
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 16px 0 5px;
+    }
+    input,
+    select {
+      width: 100%;
+      font: 13px/1.5 system-ui;
+      padding: 9px 10px;
+      border: 1px solid var(--figma-color-border, #dce1e5);
+      border-radius: 9px;
+      background: var(--figma-color-bg-secondary, #fafafa);
+      color: inherit;
+    }
+    :focus-visible {
+      outline: 2px solid #ee7813;
+      outline-offset: 2px;
+    }
+    button,
+    a {
+      min-height: 38px;
+      cursor: pointer;
+      color: white;
+      background: #303030;
+      border: none;
+      border-radius: 40px;
+      font: 600 14px/38px system-ui;
+      text-decoration: none;
+      text-align: center;
+      padding: 0 16px;
+    }
+    button:first-child {
+      flex: 1;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    #stop {
+      background: none;
+      border: 1px solid var(--figma-color-border, #dce1e5);
+      color: inherit;
+    }
+    #box {
+      display: flex;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    progress {
+      width: 100%;
+      height: 8px;
+      accent-color: #f98514;
+      margin: 12px 0;
+    }
+    .warn {
+      background: #ffefd9;
+      color: #894516;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+    a:not([hidden]) {
+      display: block;
+      margin-top: 12px;
+    }
+    .error {
+      color: var(--figma-color-text-danger, #be3333);
+    }
+  </style>
+  <h1>分批读取 Pad 原稿</h1>
+  <p>
+    限定 UI Design 与 UI KIT 的已收录分区，跳过 Section
+    3。只读操作，可按入口分批保存。
+  </p>
+  <form id="form">
+    <label for="source">原稿链接或文件键</label>
+    <input
+      id="source"
+      required
+      spellcheck="false"
+      placeholder="粘贴 Figma 原稿链接"
+    />
+    <label for="scope">导出范围</label>
+    <select id="scope" required>
+      <option value="">选择页面、入口或私有图片</option>
+    </select>
+    <p class="warn">
+      包含原始业务内容。仅保存到自己的私有目录，请勿上传至公开仓库。
+    </p>
+    <div id="box">
+      <button id="go" disabled>开始读取</button
+      ><button type="button" id="stop" disabled>取消</button>
+    </div>
+  </form>
+  <progress max="1" value="0" id="progress"></progress>
+  <p role="status" id="result">尚未读取</p>
+  <a hidden id="download">保存到本地</a>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const post = (m) => parent.postMessage({ pluginMessage: m }, "*");
+    let blocks = [],
+      payload,
+      queue = Promise.resolve(),
+      run = 0;
+    function busy(v) {
+      $("go").disabled = v;
+      $("stop").disabled = !v;
+      $("source").disabled = v;
+      $("scope").disabled = v;
+    }
+    function report(s, error = false) {
+      $("result").className = error ? "error" : "";
+      $("result").textContent = s;
+    }
+    function clear() {
+      if ($("download").href) URL.revokeObjectURL($("download").href);
+      $("download").removeAttribute("href");
+      $("download").hidden = true;
+      payload = null;
+      blocks = [];
+      queue = Promise.resolve();
+      $("progress").value = 0;
+    }
+    function save(blob, ext) {
+      const a = $("download");
+      a.href = URL.createObjectURL(blob);
+      a.download =
+        "pad-" +
+        $("scope").value.replace(":", "-") +
+        "-" +
+        new Date().toISOString().replace(/[:.]/g, "-") +
+        ext;
+      a.hidden = false;
+      $("progress").value = 1;
+      busy(false);
+      report("已读取。保存文件后请运行本地完整性校验。");
+      blocks = [];
+      payload = null;
+    }
+    function encode(bytes) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onerror = () => reject(Error("图片编码失败"));
+        r.onload = () => resolve(r.result.split(",")[1]);
+        r.readAsDataURL(new Blob([new Uint8Array(bytes)]));
+      });
+    }
+    $("scope").onchange = () => {
+      clear();
+      report("尚未读取");
+    };
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      clear();
+      run++;
+      const value = $("source").value.trim();
+      const match = value.match(
+        /^https:\/\/(?:www\.)?figma\.com\/(?:design|file)\/([A-Za-z0-9]+)(?:\/|\?|$)/,
+      );
+      const fileKey = match ? match[1] : value;
+      if (!/^[A-Za-z0-9]+$/.test(fileKey))
+        return report("请核对文件链接。", true);
+      busy(true);
+      report("正在核对页面和分区…");
+      post({ type: "export", fileKey, key: $("scope").value });
+    };
+    $("stop").onclick = () => {
+      run++;
+      clear();
+      post({ type: "cancel" });
+      report("已取消");
+      busy(false);
+    };
+    onmessage = (e) => {
+      const m = e.data.pluginMessage;
+      if (!m) return;
+      if (m.type === "options") {
+        $("scope").add(new Option("已收录的全部分区", "all"));
+        $("scope").add(new Option("仅 14 张私有图片", "media"));
+        for (const [ns, info] of Object.entries(m.pages)) {
+          const g = document.createElement("optgroup");
+          g.label = info[1];
+          g.append(new Option(info[1] + " 全部入口", ns));
+          for (const r of m.roots.filter((t) => t.namespace === ns))
+            g.append(
+              new Option(r.name + " · " + r.id + " · " + r.rows + " 层", r.id),
+            );
+          $("scope").append(g);
+        }
+        busy(false);
+        return;
+      }
+      if (m.type === "error") {
+        run++;
+        clear();
+        busy(false);
+        report(m.message, true);
+        return;
+      }
+      const token = run;
+      if ($("stop").disabled) return;
+      if (m.type === "part" || m.type === "image") {
+        $("progress").value = m.complete / m.total;
+        report("已读取 " + m.complete + " / " + m.total);
+      }
+      if (["start", "part", "end"].includes(m.type)) {
+        blocks.push(JSON.stringify(m.data) + "\n");
+        if (m.type === "end")
+          save(new Blob(blocks, { type: "application/x-ndjson" }), ".jsonl");
+      }
+      if (m.type === "images") payload = { ...m.data, images: {} };
+      if (m.type === "image")
+        queue = queue.then(async () => {
+          const value = await encode(m.bytes);
+          if (token === run) payload.images[m.hash] = value;
+        });
+      if (m.type === "images-end")
+        queue
+          .then(() => {
+            if (token === run)
+              save(
+                new Blob([JSON.stringify(payload)], {
+                  type: "application/json",
+                }),
+                ".local.json",
+              );
+          })
+          .catch((err) => {
+            busy(false);
+            report(err.message, true);
+          });
+    };
+    post({ type: "options" });
+  </script>
+</html>

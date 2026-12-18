@@ -21,3 +21,6 @@ test-results/
 *.log
 *.env*
 /.private-*/
+
+# Local exports may contain unmasked business data.
+pad-*.jsonl

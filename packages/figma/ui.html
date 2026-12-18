@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: var(--figma-color-bg, #fff);
+      color: var(--figma-color-text, #242424);
+      font:
+        13px/1.55 Inter,
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+      margin: 0;
+      padding: 20px 22px;
+    }
+    h1 {
+      font-size: 18px;
+      line-height: 26px;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    h1::before {
+      content: "";
+      width: 6px;
+      height: 18px;
+      border-radius: 6px;
+      background: #f98514;
+    }
+    p {
+      margin: 0;
+      color: var(--figma-color-text-secondary, #626872);
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 16px 0 5px;
+    }
+    input,
+    textarea {
+      width: 100%;
+      font:
+        12px/1.5 ui-monospace,
+        monospace;
+      padding: 9px 12px;
+      border: 1px solid var(--figma-color-border, #dce1e5);
+      border-radius: 9px;
+      background: var(--figma-color-bg-secondary, #fafafa);
+      color: inherit;
+    }
+    textarea {
+      height: 156px;
+      resize: none;
+    }
+    input:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #ee7813;
+      outline-offset: 2px;
+    }
+    button {
+      width: 100%;
+      min-height: 38px;
+      cursor: pointer;
+      color: white;
+      background: #303030;
+      border: none;
+      border-radius: 40px;
+      font: 600 14px system-ui;
+      margin: 12px 0 8px;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: progress;
+    }
+    #result.error {
+      color: var(--figma-color-text-danger, #be3333);
+    }
+  </style>
+  <h1>复用 Pad 原生布局</h1>
+  <p>核验后在当前页中心创建可编辑副本。原画板和母版保留不动。</p>
+  <form id="form">
+    <label for="source">原稿链接或文件键</label>
+    <input
+      id="source"
+      required
+      spellcheck="false"
+      autocomplete="off"
+      placeholder="粘贴 UI Design 或 UI KIT 链接"
+    />
+    <label for="payload">已审核的复用计划</label>
+    <textarea
+      id="payload"
+      required
+      spellcheck="false"
+      placeholder="粘贴编译结果 JSON 或其中的 outputs.figma"
+    ></textarea>
+    <button id="make">核验并创建副本</button>
+  </form>
+  <p role="status" id="result">仅处理这份 Pad 原稿中的已收录节点。</p>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    function report(message, error = false) {
+      $("result").textContent = message;
+      $("result").className = error ? "error" : "";
+    }
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      const value = $("source").value.trim();
+      const match = value.match(
+        /^https:\/\/(?:www\.)?figma\.com\/(?:design|file)\/([A-Za-z0-9]+)(?:\/|\?|$)/,
+      );
+      const fileKey = match ? match[1] : value;
+      if (!/^[A-Za-z0-9]+$/.test(fileKey))
+        return report("请提供有效的 Figma 链接或文件键。", true);
+      $("make").disabled = true;
+      report("正在核对来源和文字插槽…");
+      parent.postMessage(
+        {
+          pluginMessage: {
+            type: "generate",
+            fileKey,
+            plan: $("payload").value,
+          },
+        },
+        "*",
+      );
+    };
+    onmessage = (e) => {
+      const msg = e.data.pluginMessage;
+      if (!msg) return;
+      $("make").disabled = false;
+      report(msg.message, msg.type === "error");
+    };
+  </script>
+</html>
