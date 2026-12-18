@@ -100,3 +100,20 @@ test("prototype slot injection is rejected", () => {
   );
   assert.equal(matchRequest(req, catalog, catalog).components.length, 0);
 });
+
+test("geometry detects duplicate, extra, invalid and vacuous measurements", () => {
+  const item = { id: "layer", x: -4, y: 0, width: 10, height: 0 };
+  const rows = [item];
+  for (const [a, b] of [
+    [[], []],
+    [[item, item], rows],
+    [rows, [item, item]],
+    [rows, [item, { ...item, id: "extra" }]],
+    [rows, [{ ...item, height: -0.5 }]],
+    [rows, [{ ...item, y: Infinity }]],
+    [[{ ...item, id: "" }], [{ ...item, id: "" }]],
+  ])
+    assert.equal(compareGeometry(a, b).pass, false);
+  assert.equal(compareGeometry(rows, rows).pass, true);
+  assert.throws(() => compareGeometry(rows, rows, -1));
+});

@@ -4,18 +4,14 @@ import argparse, base64, contextlib, math, re
 from pathlib import Path
 from html.parser import HTMLParser
 from knowledge import connect, record, edition
-from pad_source import ROOT, read, packed, digest, dump, file_hash, js
+from pad_source import ROOT, read, digest, dump, file_hash, js
 from publish_knowledge import css_value, color
 from source_plan import make_plan, brief, ROLES, clean
+from layer_bindings import layer_css
 from figma_paths import data_url
+from build_icons import NAV, RECORDER, INDEX, DEST, filename
 
-ICONS = {
-    "工作台": "I59971:25407;59971:16884;2402:31029",
-    "任务": "I59971:25407;59971:16887;2402:28955",
-    "配置": "I59971:25407;59971:16890;2402:31415",
-    "数据标签": "I59971:25407;59971:16893;59971:17861",
-    "数据目录": "I59971:25407;59971:16897",
-}
+ICONS = {**NAV, "标签数据": NAV["数据标签"], "任务列表": NAV["任务"]}
 VARS = {
     "task-height": ("60120:96078", "height"),
     "menu-y": ("59971:25407", "paddingTop"),
@@ -154,27 +150,16 @@ def variables(c, names):
     return index
 
 
-def svg_url(c, ident, paths, mono=False):
-    n = record(c, ident)
-    e = n["effective"]
-    if e["type"] != "VECTOR" or not e.get("pathsHash") or e["pathsHash"] not in paths:
-        raise ValueError("missing vector " + ident)
-    x, y = e["width"], e["height"]
-    body = []
-    for j, vector in enumerate(paths[e["pathsHash"]]):
-        d = vector["data"]
-        if not re.fullmatch(r"[-0-9A-Za-z,\s.+]+", d):
-            raise ValueError("invalid SVG path")
-        rule = "evenodd" if vector.get("windingRule") == "EVENODD" else "nonzero"
-        fills = e["regions"][j]["fills"] if e.get("regions") else e["fills"]
-        ink = "#000" if mono else color(fills[-1]["color"], fills[-1].get("opacity", 1))
-        body.append(f'<path d="{d}" fill="{ink}" fill-rule="{rule}"/>')
-    svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {x} {y}">'
-        + "".join(body)
-        + "</svg>"
-    )
-    return data_url(svg), x, y
+def svg_url(c, ident, icons):
+    item = icons[ident]
+    if item.get("recordSha256") != brief(c, ident)["recordSha256"] or item.get(
+        "category"
+    ) not in ("navigation", "recorder"):
+        raise ValueError("wrong icon source " + ident)
+    raw = (DEST / filename(ident)).read_bytes()
+    if digest(raw) != item["sha256"]:
+        raise ValueError("icon data changed " + ident)
+    return data_url(raw.decode()), item["width"], item["height"]
 
 
 def vector_transform(e):
@@ -204,7 +189,10 @@ def recording_art(c, keys, urls):
 
 
 def assets_for(c, plan):
-    paths = packed("pad/vectors.json.gz")
+    library = read(INDEX)
+    if library["edition"] != edition():
+        raise ValueError("stale source icon edition")
+    icons = library["icons"]
     css = []
     images = []
     for rule in plan["rules"]:
@@ -219,18 +207,29 @@ def assets_for(c, plan):
             ident = ICONS.get(label)
             if not ident:
                 continue
-            url, w, h = svg_url(c, ident, paths, True)
+            url, w, h = svg_url(c, ident, icons)
+            if len(label) >= 4:
+                line = record(c, "59971:16894")["effective"]["lineHeight"]
+                if line["unit"] != "PERCENT":
+                    raise ValueError("unexpected two-line label")
+                css.append(
+                    f"{selector}:not([hidden]){{line-height:{line['value'] / 100:.5g}}}"
+                )
             css.append(
-                f'{selector}::before{{content:"";display:block;margin:0 auto 5px;background:currentColor;mask:url("{url}") center/contain no-repeat;width:{w:.3f}px;height:{h:.3f}px}}'
+                f'{selector}::before{{content:"";display:block;margin:0 auto 4px;background:currentColor;mask:url("{url}") center/contain no-repeat;width:{w:.3f}px;height:{h:.3f}px}}'
             )
             images.append(
                 dict(
-                    brief(c, ident), selector=rule["selector"], usage="monochrome-mask"
+                    brief(c, ident),
+                    selector=rule["selector"],
+                    usage="monochrome-mask",
+                    layers=icons[ident]["layers"],
+                    sha256=icons[ident]["sha256"],
                 )
             )
         if rule["role"] == "recorder":
-            ident = "60144:17810"
-            url, w, h = svg_url(c, ident, paths)
+            ident = RECORDER
+            url, w, h = svg_url(c, ident, icons)
             css.append(
                 f'{selector}::before{{content:"";display:block;margin:0 auto 20px;width:{w:.3f}px;height:{h:.3f}px;background:url("{url}") center/contain no-repeat}}'
             )
@@ -242,6 +241,8 @@ def assets_for(c, plan):
                     brief(c, ident),
                     selector=rule["selector"],
                     usage="multi-colour-vector",
+                    layers=icons[ident]["layers"],
+                    sha256=icons[ident]["sha256"],
                 )
             )
             if not any("录制" in label for label in rule["labels"]):
@@ -292,9 +293,15 @@ def compose_css(plan, tokens, art):
 
     def selector(m):
         sources = by_role[m.group(1)]
-        return ":is(" + ",".join(sources) + "):not([hidden])" if sources else ":not(*)"
+        # :is() would assign the specificity of the deepest row to every
+        # heading and button, masking the per-page layer styles below.
+        if not sources:
+            return ":not(*)"
+        return ":where(" + ",".join(sources) + "):not([hidden]):not(#pad-skill-design)"
 
     css = re.sub(r":--pad\(([a-z]+)\)", selector, css)
+    base_rules, breakpoint, smaller = css.partition("@media")
+    css = base_rules + "\n" + layer_css(plan) + "\n" + breakpoint + smaller
     # Additional scoped properties come from the selected reference nodes.
     custom = [
         f"  --{name}: {item['css']};"
@@ -315,11 +322,16 @@ def compose(source, out, config=None):
     raw = source.read_bytes().decode("utf-8-sig")
     states = [read(out / ("source-" + x["id"] + ".json")) for x in journeys["screens"]]
     with contextlib.closing(connect()) as c:
-        plan = make_plan(c, states, config.get("bindings", {}))
+        plan = make_plan(
+            c, states, config.get("bindings", {}), config.get("layerBindings", {})
+        )
         tokens = variables(c, set(plan["references"]))
         art, images = assets_for(c, plan)
         for title in ("retrieval", "instances", "masters", "evidence"):
             dump(out / (title + ".json"), plan.pop(title), True)
+        layer_proof = out / "layer-evidence.json"
+        dump(layer_proof, plan.pop("layerEvidence"), True)
+        plan["layerEvidenceHash"] = file_hash(layer_proof)
         dump(out / "component-evidence.json", plan["references"], True)
         dump(out / "route-design-plan.json", plan["routes"], True)
         dump(out / "mapping.json", plan["rules"], True)

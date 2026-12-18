@@ -4,15 +4,16 @@ import collections
 import functools
 import re
 from knowledge import detail, record, search
+from layer_bindings import acceptable_selector, bind_layers
 from pad_source import packed, read, role, master
 
 # These are references for a *role*, not a substitute for selecting a screen.
 # Each key is validated against the local source at use time.
 ROLES = {
-    "page": ("59971:25405",),
+    "page": (),
     "shell": ("59971:25407", "59971:25406", "59971:25408"),
     "rail": ("59971:16824", "59971:25407"),
-    "navitem": ("59971:16886", "59971:16888"),
+    "navitem": ("59971:16886", "59971:16888", "59971:16892", "59971:16894"),
     "header": ("59971:16754", "59971:25406"),
     "title": ("59971:16756",),
     "content": ("59971:25408",),
@@ -24,6 +25,8 @@ ROLES = {
     "button": ("60120:96076", "144411:33052"),
     "secondary": ("60120:96076", "144411:33052"),
     "dialog": ("144411:32040", "144411:32041", "144411:32061"),
+    "dialogbody": ("144411:32045", "144411:32064"),
+    "dialogfooter": ("144411:32046", "144411:32065"),
     "dialogbutton": ("144411:33052", "144411:33053"),
     "tag": ("59971:17716", "144411:33662"),
     "notice": ("144411:32855", "144411:32862"),
@@ -220,9 +223,17 @@ def component(c, ident):
     return r
 
 
-def make_plan(c, states, bindings):
+def make_plan(c, states, bindings, layer_bindings=None):
     boards = packed("knowledge/samples.json.gz")
     all_ids = {state["fingerprint"] for state in states}
+    if len(all_ids) != len(states):
+        raise ValueError("duplicate state fingerprints")
+    if not isinstance(bindings, dict) or any(
+        not isinstance(v, str) or not v for v in bindings.values()
+    ):
+        raise ValueError("bindings must map state fingerprints to exact IDs")
+    if layer_bindings is not None and not isinstance(layer_bindings, dict):
+        raise ValueError("layerBindings must map state fingerprints to selector maps")
     if set(bindings) - all_ids:
         raise ValueError("bindings must be keyed by current state fingerprint")
     refs = {}
@@ -232,6 +243,7 @@ def make_plan(c, states, bindings):
     masters = {}
     instances = {}
     evidence = {}
+    selected_nodes = {}
     grouped = collections.defaultdict(list)
     for index, state in enumerate(states):
         key = state["fingerprint"]
@@ -249,6 +261,7 @@ def make_plan(c, states, bindings):
             )
         if s and s["id"] not in evidence:
             d = detail(c, s["ns"], s["id"], True)
+            selected_nodes[s["id"]] = d["nodes"]
             if d["recordSha256"] != s["sha"] or len(d["nodes"]) != s["nodes"]:
                 raise ValueError("stale sample " + s["id"])
             evidence[s["id"]] = {
@@ -333,11 +346,7 @@ def make_plan(c, states, bindings):
     rules = []
     for selector, items in grouped.items():
         names = {n["role"] for n in items}
-        if (
-            len(names) != 1
-            or re.search(r"[<{};\r\n]|/[*]", selector)
-            or not selector.strip()
-        ):
+        if len(names) != 1 or not acceptable_selector(selector):
             pending.append(
                 dict(selector=selector, reason="ambiguous-or-unsupported-selector")
             )
@@ -366,12 +375,22 @@ def make_plan(c, states, bindings):
         )
     for r in routes:
         if not any(
-            row["role"] not in {"page", "shell", "header", "rail", "navitem"}
+            row["role"]
+            not in {
+                "page",
+                "shell",
+                "header",
+                "rail",
+                "navitem",
+                "title",
+                "caption",
+                "content",
+            }
             and r["state"] in row["states"]
             for row in rules
         ):
             pending.append(dict(state=r["state"], reason="only-shell-matched"))
-    return dict(
+    plan = dict(
         routes=routes,
         rules=rules,
         reviewPending=pending,
@@ -382,3 +401,14 @@ def make_plan(c, states, bindings):
         references=refs,
         approval="unreviewed",
     )
+    bind_layers(c, states, plan, selected_nodes, layer_bindings or {})
+    for rule in rules:
+        if rule.get("withheld"):
+            pending.append(
+                dict(
+                    selector=rule["selector"],
+                    reason="inconsistent-layer-values",
+                    properties=sorted({w["property"] for w in rule["withheld"]}),
+                )
+            )
+    return plan

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>本地运维示例</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 16px/1.5 sans-serif;
+      }
+      .app-layout {
+        display: grid;
+        grid-template: 60px 1fr / 110px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      nav {
+        grid-row: 1/3;
+        background: #eee;
+        padding: 8px;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      li + li {
+        margin-top: 14px;
+      }
+      button,
+      select {
+        font: inherit;
+        padding: 8px;
+      }
+      nav button {
+        width: 100%;
+      }
+      header,
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      header {
+        background: #f1f1f1;
+        padding: 0 20px;
+      }
+      main {
+        padding: 16px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      h2 {
+        font-size: 17px;
+        margin-bottom: 12px;
+      }
+      h3 {
+        font-size: 14px;
+      }
+      p {
+        margin: 6px 0;
+      }
+      section,
+      article {
+        border: 1px solid #888;
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      .line {
+        min-height: 48px;
+      }
+      input {
+        width: 20px;
+        height: 20px;
+      }
+      table {
+        width: 100%;
+        margin: 12px 0 16px;
+      }
+      th,
+      td {
+        padding: 6px;
+        text-align: left;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-layout">
+      <nav aria-label="运维">
+        <ul>
+          <li><button id="settings" aria-current="page">设置</button></li>
+          <li><button id="inbox">消息中心</button></li>
+          <li><button id="stats">标签数据</button></li>
+        </ul>
+      </nav>
+      <header>
+        <h1>工作台 · 设置</h1>
+        <span>离线示例</span>
+      </header>
+      <main>
+        <div id="preferences">
+          <section>
+            <h2>通知设置</h2>
+            <label class="line"
+              >显示通知栏<input type="checkbox" id="enable" checked
+            /></label>
+            <label class="line"
+              >一般信息<input type="checkbox" id="general" checked disabled
+            /></label>
+            <label class="line"
+              >警告信息<input type="checkbox" checked disabled
+            /></label>
+            <p id="summary">通知栏已开启</p>
+          </section>
+          <section>
+            <h2>高级设置</h2>
+            <div class="line">
+              <span>查看日志</span><button disabled>仅管理员可用</button>
+            </div>
+          </section>
+        </div>
+        <div id="notifications" hidden>
+          <section>
+            <h2>系统消息</h2>
+            <article>
+              <h3>车辆软件更新提醒</h3>
+              <p>驻车期间可以查看本次更新的说明。</p>
+              <time>09:30</time>
+            </article>
+            <article>
+              <h3>车辆电量提醒</h3>
+              <p>开始下一次采集前请确认剩余电量。</p>
+              <time>08:25</time>
+            </article>
+            <article>
+              <h3>智驾报告已生成</h3>
+              <p>上一段行程的驾驶报告已保存在本机。</p>
+              <time>昨天 18:10</time>
+            </article>
+          </section>
+        </div>
+        <div id="counts" hidden>
+          <section>
+            <h2>当日数据</h2>
+            <div class="line">
+              <label for="range">统计范围</label>
+              <select id="range">
+                <option value="today">当日数据</option>
+                <option value="total">全部数据</option>
+              </select>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>标签</th>
+                  <th>标签数量</th>
+                  <th>标签时长</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>持续录制</td>
+                  <td id="events">3</td>
+                  <td id="duration">18 分钟</td>
+                </tr>
+              </tbody>
+            </table>
+            <a
+              download="tags.csv"
+              href="data:text/csv;charset=utf-8,count%2Cminutes%0A3%2C18"
+              id="download"
+              >导出统计</a
+            >
+          </section>
+        </div>
+      </main>
+    </div>
+    <script>
+      const routes = {
+        settings: ["preferences", "工作台 · 设置"],
+        inbox: ["notifications", "消息中心 · 系统消息"],
+        stats: ["counts", "标签数据 · 统计"],
+      };
+      const el = (id) => document.getElementById(id);
+      for (const id of Object.keys(routes)) {
+        el(id).onclick = () => {
+          for (const [key, [target]] of Object.entries(routes)) {
+            el(target).hidden = key !== id;
+            if (key === id) el(key).setAttribute("aria-current", "page");
+            else el(key).removeAttribute("aria-current");
+          }
+          document.querySelector("h1").textContent = routes[id][1];
+        };
+      }
+      el("enable").onchange = () => {
+        el("summary").textContent = el("enable").checked
+          ? "通知栏已开启"
+          : "通知栏已关闭";
+      };
+      el("range").onchange = () => {
+        const [count, mins] =
+          el("range").value === "today" ? [3, 18] : [12, 96];
+        el("events").textContent = String(count);
+        el("duration").textContent = mins + " 分钟";
+        el("download").href =
+          "data:text/csv;charset=utf-8," +
+          encodeURIComponent("count,minutes\n" + count + "," + mins);
+      };
+    </script>
+  </body>
+</html>

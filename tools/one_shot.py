@@ -1,16 +1,76 @@
 """Run the complete trusted-HTML workflow. Keep the input and prior runs intact."""
 
-import argparse, os, subprocess
+import argparse, contextlib, os, subprocess
 from pathlib import Path
-from compose_sample import compose
-from knowledge import edition
-from pad_source import ROOT, digest, dump, file_hash, read
+from compose_sample import compose, compose_css, inject, variables, assets_for
+from source_plan import make_plan
+from knowledge import connect, edition
+from pad_source import ROOT, digest, dump, file_hash, read, js
 from setup_skill import prepare
 
 
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def verify_bindings(out, source, run, plan, body):
+    """Replay the design selection using the current authoritative layer records."""
+    settings = (
+        read(out / "run-config.json") if (out / "run-config.json").is_file() else {}
+    )
+    inputs = []
+    for entry in run["screens"]:
+        sid = entry["id"]
+        if not sid.startswith("state-") or not sid[6:].isdigit():
+            raise ValueError("invalid screen key")
+        for phase in ("source", "design"):
+            state = read(out / (phase + "-" + sid + ".json"))
+            require(
+                state["fingerprint"]
+                == entry["fingerprint"]
+                == digest(js(state["business"]).encode()),
+                "inconsistent business evidence " + sid,
+            )
+            if phase == "source":
+                inputs.append(state)
+    with contextlib.closing(connect()) as c:
+        expected = make_plan(
+            c, inputs, settings.get("bindings", {}), settings.get("layerBindings", {})
+        )
+        tokens = variables(c, set(expected["references"]))
+        art, images = assets_for(c, expected)
+        rebuilt = compose_css(expected, tokens, art)
+    require(
+        inject(source.read_bytes().decode("utf-8-sig"), rebuilt)[0] == body,
+        "HTML differs from its design evidence",
+    )
+    for key in ("rules", "routes", "references", "reviewPending", "approval"):
+        require(js(plan[key]) == js(expected[key]), "changed sample plan " + key)
+    require(
+        plan["tokens"] == tokens and plan["assets"] == images,
+        "token or asset mapping changed",
+    )
+    files = {
+        "mapping": "rules",
+        "route-design-plan": "routes",
+        "layer-evidence": "layerEvidence",
+        "component-evidence": "references",
+        "retrieval": "retrieval",
+        "instances": "instances",
+        "masters": "masters",
+        "evidence": "evidence",
+    }
+    for name, field in files.items():
+        require(
+            js(read(out / (name + ".json"))) == js(expected[field]),
+            "changed source evidence " + name,
+        )
+    require(
+        file_hash(out / "layer-evidence.json") == plan["layerEvidenceHash"],
+        "layer evidence hash changed",
+    )
+    return len(expected["layerEvidence"]["records"])
 
 
 def check_delivery(out, source):
@@ -66,6 +126,10 @@ def check_delivery(out, source):
     )
     require(run["steps"] == replay["steps"], "changed business state or path")
     require(
+        not run["coverage"]["deferred"] and not run["coverage"]["unvisited"],
+        "incomplete control coverage",
+    )
+    require(
         run["downloads"] == replay["downloads"] and run["popups"] == replay["popups"],
         "download or popup behavior changed",
     )
@@ -76,6 +140,14 @@ def check_delivery(out, source):
             "changed precondition or effect",
         )
     states = {s["id"] for s in run["screens"]}
+    require(
+        len(states)
+        == len(run["screens"])
+        == len(replay["screens"])
+        == len(qa["checks"])
+        == len(plan["routes"]),
+        "duplicate or missing state proof",
+    )
     require(
         {s["state"] for s in plan["routes"]}
         == {s["fingerprint"] for s in run["screens"]},
@@ -90,6 +162,7 @@ def check_delivery(out, source):
     views = {tuple(sorted(s["viewport"].items())) for s in layouts["screens"]}
     require(
         views
+        and len(layouts["screens"]) == len(views) * len(states)
         and {
             (s["id"], tuple(sorted(s["viewport"].items()))) for s in layouts["screens"]
         }
@@ -107,10 +180,13 @@ def check_delivery(out, source):
             out in loc.parents and loc.is_file() and file_hash(loc) == img["sha256"],
             "screenshot missing or changed",
         )
+    layer_count = verify_bindings(out, source, run, plan, body)
     return dict(
         source=original,
         sha256=sha,
         sourceEdition=plan["edition"],
+        sourceLayers=layer_count,
+        layerEvidenceHash=plan["layerEvidenceHash"],
         scenarios=len(run["scenarios"]),
         states=len(states),
         layouts=len(layouts["screens"]),

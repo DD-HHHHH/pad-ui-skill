@@ -271,7 +271,7 @@ export async function scan(input, out, config = {}) {
       })),
     ),
   ];
-  const visited = new Set(),
+  const filled = new Set(),
     tried = new Set(),
     deferred = [];
   let started = 0;
@@ -327,8 +327,8 @@ export async function scan(input, out, config = {}) {
         if (issues.length) failure.push({ key, issues });
         steps.push({ key, ...traceRow(state) });
         const last = job.steps.at(-1);
-        if (last)
-          visited.add((trace.at(-2)?.fingerprint || "") + ":" + last.selector);
+        if (last?.kind === "fill")
+          filled.add((trace.at(-2)?.fingerprint || "") + ":" + last.selector);
         if (!states.has(state.fingerprint)) {
           const id = "state-" + String(states.size).padStart(3, "0");
           const image = await shot(
@@ -388,7 +388,9 @@ export async function scan(input, out, config = {}) {
     await browser.close();
   }
   const unvisited = pending.filter(
-    (a) => !visited.has(a.origin + ":" + a.selector),
+    (a) =>
+      a.reason !== "needs-input-case" ||
+      !filled.has(a.origin + ":" + a.selector),
   );
   const unchanged = scenarios
     .filter(
@@ -399,7 +401,7 @@ export async function scan(input, out, config = {}) {
         !s.effects.dialogs.length,
     )
     .map((s) => s.key);
-  const unsupported = unvisited.filter((a) => a.reason !== "needs-input-case");
+  const unsupported = unvisited;
   const pass =
     !!screens.length &&
     !failure.length &&
@@ -435,6 +437,7 @@ export async function scan(input, out, config = {}) {
       states: screens.length,
       paths: scenarios.length,
       errors: failure.length,
+      unvisited: unvisited.length,
       deferred: deferred.length,
     }),
   );

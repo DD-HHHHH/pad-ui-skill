@@ -27,7 +27,7 @@
   background:transparent;min-height:var(--ps-nav-h);width:var(--ps-nav-w);
   text-align:center;color:var(--pad-secondary);padding:var(--ps-nav-pad);margin:0;
   font-size:var(--pad-small-size);line-height:1.5;cursor:pointer;
-  white-space:normal;overflow-wrap:anywhere;text-decoration:none
+  white-space:normal;overflow-wrap:anywhere;text-wrap:balance;text-decoration:none
 }
 :--pad(navitem):is([aria-current=page],[aria-current=true],[aria-selected=true],.is-active,.active) {
   color:var(--pad-primary);background:var(--pad-primary-soft)
@@ -122,7 +122,7 @@
   min-height:var(--pad-filter-height);padding:0 var(--pad-gap);border-radius:var(--pad-kit-button-radius);
   flex:1;cursor:pointer;border:1px solid transparent
 }
-:--pad(dialogbutton):is(.secondary,.cancel,[value=cancel]) {background:var(--pad-canvas);color:var(--pad-secondary);border-color:var(--pad-border)}
+:--pad(dialogbutton):where(.secondary,.cancel,[value=cancel]) {background:var(--pad-canvas);color:var(--pad-secondary);border-color:var(--pad-border)}
 :--pad(notice) {padding:var(--pad-panel-pad);border-radius:var(--pad-kit-button-radius);background:var(--pad-text);color:var(--pad-white)}
 :--pad(table) {border-collapse:collapse;background:var(--pad-white);font-size:var(--pad-body-size);max-width:100%}
 :--pad(cell) {border:0;border-bottom:1px solid var(--pad-border);text-align:left;padding:8px var(--pad-panel-pad)}

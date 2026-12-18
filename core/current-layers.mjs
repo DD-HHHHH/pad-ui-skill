@@ -10,6 +10,10 @@ export function readDocument() {
     if (
       !e ||
       !e.getClientRects().length ||
+      e.checkVisibility?.({
+        opacityProperty: true,
+        visibilityProperty: true,
+      }) === false ||
       e.closest("[hidden],[inert],dialog:not([open])")
     )
       return false;
@@ -56,7 +60,7 @@ export function readDocument() {
   };
   const activeDialog = [
     ...document.querySelectorAll(
-      "dialog[open],[role=dialog],[aria-modal=true],.modal,.drawer,.popup",
+      "dialog[open],[role=dialog],[aria-modal=true],.modal,.drawer,.popup,[data-pad-role=dialog]",
     ),
   ]
     .filter(visible)
@@ -66,6 +70,25 @@ export function readDocument() {
     if (e === document.body) return "page";
     const cls = Array.from(e.classList).join(" ").toLowerCase();
     const word = (re) => re.test(cls);
+    if (e === activeDialog) return "dialog";
+    if (activeDialog?.contains(e)) {
+      if (
+        e.matches("button,[role=button],input:is([type=button],[type=submit])")
+      )
+        return "dialogbutton";
+      if (e.matches("p")) return "dialogbody";
+      if (
+        e.matches("form,div,footer") &&
+        e.querySelector(
+          ":scope > :is(button,[role=button],input[type=submit])",
+        ) &&
+        !e.querySelector(
+          "input:not([type=submit],[type=button]),textarea,select,p,[role=heading],h1,h2,h3",
+        )
+      )
+        return "dialogfooter";
+      if (e.matches("header,footer")) return "";
+    }
     if (
       e.matches("dialog,[role=dialog],[aria-modal=true]") ||
       word(/(^| )(dialog|modal|popup|drawer)( |$)/)
@@ -91,7 +114,11 @@ export function readDocument() {
       e.closest(
         "nav,aside,[role=navigation],.sidebar,.rail,[data-pad-role=rail]",
       ) &&
-      e.matches("a,button,li,[role=button],[role=menuitem]")
+      e.matches("a,button,li,[role=button],[role=menuitem]") &&
+      !(
+        e.matches("li,[role=menuitem]") &&
+        e.querySelector("a,button,[role=button],[role=menuitem]")
+      )
     )
       return "navitem";
     if (
@@ -147,7 +174,12 @@ export function readDocument() {
       word(/(^| )(card|task-card|list-item|task-item|record-item)( |$)/)
     )
       return "card";
-    if (word(/(^| )(panel|surface|card-list|task-list|list-panel)( |$)/))
+    if (
+      word(/(^| )(panel|surface|card-list|task-list|list-panel)( |$)/) ||
+      e.matches(
+        "main section:has(> :is(h2,h3,[role=heading])):not(:has(section))",
+      )
+    )
       return "panel";
     if (
       e.matches("label,dt,small,time") ||
@@ -200,9 +232,39 @@ export function readDocument() {
       visible(e) &&
       (!activeDialog || e === activeDialog || activeDialog.contains(e)),
   );
+  const activeParent = all.find(
+    (e) =>
+      e.hasAttribute("data-pad-parent") &&
+      visible(e) &&
+      (!activeDialog || activeDialog.contains(e)),
+  );
+  // Include the hidden tree here too. CSS :has() sees it, so a marker
+  // there cannot safely distinguish two otherwise identical states.
+  const markers = [];
+  const flags = [
+    '[aria-current="page"]',
+    '[aria-current="true"]',
+    '[aria-selected="true"]',
+    '[aria-pressed="true"]',
+    '[aria-pressed="false"]',
+    '[aria-expanded="true"]',
+    '[aria-expanded="false"]',
+    "[open]",
+    "[hidden]",
+    ".active",
+    ".is-active",
+    ".recording",
+    '[data-recording="true"]',
+  ];
+  const roles = new Map();
   for (const e of all) {
-    if (!visible(e)) continue;
-    const name = roleFor(e),
+    for (const flag of flags)
+      if (e.matches(flag)) markers.push({ selector: path(e), flag });
+    if (visible(e)) roles.set(e, roleFor(e));
+  }
+  for (const e of all) {
+    if (!roles.has(e)) continue;
+    const name = roles.get(e),
       s = getComputedStyle(e),
       rect = dimensions(e);
     const id = path(e),
@@ -229,13 +291,29 @@ export function readDocument() {
       icons.push({ selector: id, name: label(e) });
     const clickable = e.matches(interactive);
     const inside = !activeDialog || activeDialog.contains(e);
-    if (name || clickable || local) {
+    if (name || clickable || local || e.hasAttribute("data-pad-layer")) {
+      const ancestry = [];
+      for (
+        let p = e.parentElement;
+        p && p !== document.documentElement;
+        p = p.parentElement
+      ) {
+        if (roles.get(p))
+          ancestry.push({ role: roles.get(p), selector: path(p) });
+      }
       data.push({
         selector: id,
         role: name,
         tag,
         label: name || clickable ? label(e) : local.slice(0, 140),
         rect,
+        layerId: e.getAttribute("data-pad-layer"),
+        ancestry,
+        inside,
+        secondary:
+          name === "dialogbutton" &&
+          (e.matches(".cancel,.secondary,[value=cancel]") ||
+            /^(取消|返回|关闭|稍后|cancel|back|close)$/i.test(label(e))),
         hint: e.getAttribute("data-pad-icon"),
         withIcon:
           !!e.querySelector("svg,img,i[class],.icon") ||
@@ -303,6 +381,9 @@ export function readDocument() {
       label: label(e),
       role: e.getAttribute("role"),
       disabled: e.matches(":disabled") || !!e.closest("[aria-disabled=true]"),
+      readOnly: e.matches(
+        "input[readonly],textarea[readonly],[aria-readonly=true]",
+      ),
       checked: e.checked ?? null,
       selected: e.getAttribute("aria-selected"),
       current: e.getAttribute("aria-current"),
@@ -323,7 +404,7 @@ export function readDocument() {
     if (e.matches("input,select,textarea,[contenteditable=true]"))
       fields.push(state);
     if (!inside) continue;
-    if (state.disabled) {
+    if (state.disabled || state.readOnly) {
       disabled.push(state);
       continue;
     }
@@ -336,7 +417,9 @@ export function readDocument() {
       pending.push({ ...act, reason: "external-or-document-navigation" });
       continue;
     }
-    if (e.matches("select")) {
+    if (e.matches("input[type=file]")) {
+      pending.push({ ...act, reason: "file-input-needs-local-adaptation" });
+    } else if (e.matches("select")) {
       for (const opt of e.options)
         if (!opt.disabled && !opt.selected)
           actions.push({ ...act, kind: "select", value: opt.value });
@@ -348,23 +431,37 @@ export function readDocument() {
       pending.push({ ...act, reason: "needs-input-case" });
     } else actions.push({ ...act, kind: "click" });
   }
-  const heading =
-    activeDialog?.querySelector("h1,h2,h3,[role=heading]") ||
-    [...document.querySelectorAll("h1,[role=heading],header h2,main h2")].find(
-      visible,
-    );
+  const heading = activeDialog
+    ? [...activeDialog.querySelectorAll("h1,h2,h3,h4,[role=heading]")].find(
+        visible,
+      )
+    : [
+        ...document.querySelectorAll("h1,[role=heading],header h2,main h2"),
+      ].find(visible);
+  const labelledBy = norm(activeDialog?.getAttribute("aria-labelledby"))
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((id) => document.getElementById(id))
+    .filter((e) => e && activeDialog.contains(e) && visible(e))
+    .map((e) => e.innerText)
+    .join(" ");
   const title = norm(
     activeTitle?.dataset.padTitle ||
+      labelledBy ||
       activeDialog?.getAttribute("aria-label") ||
       heading?.innerText ||
-      titles[0] ||
-      document.title,
+      (activeDialog ? "" : titles[0] || document.title),
   );
   const business = {
     route,
     title,
     dialog: !!activeDialog,
     documentTitle: document.title,
+    source: activeSource?.dataset.padSource || null,
+    modes: markers.filter(({ flag }) => flag !== "[hidden]"),
+    layerHints: data
+      .filter((x) => x.layerId)
+      .map(({ selector, layerId }) => ({ selector, layerId })),
     text,
     controls,
     media: media.map(({ selector, kind, alt }) => ({ selector, kind, alt })),
@@ -388,9 +485,14 @@ export function readDocument() {
     titles,
     header: header ? label(header) : "",
     dialog: !!activeDialog,
+    dialogSelector: activeDialog ? path(activeDialog) : null,
+    markers,
     sourceId: activeSource?.dataset.padSource || null,
     sourceParent:
-      activeSource?.dataset.padParent || activeTitle?.dataset.padParent || null,
+      activeSource?.dataset.padParent ||
+      activeTitle?.dataset.padParent ||
+      activeParent?.dataset.padParent ||
+      null,
     actions,
     disabled,
     pending,

@@ -22,9 +22,13 @@
 ```sh
 python tools/setup_skill.py --prepare
 python tools/one_shot.py examples/pad-prototype.html .private/demo-01 --cases examples/journeys.json
+python tools/one_shot.py examples/operations.html .private/demo-02
+python tests/check_examples.py .private/demo-01 .private/demo-02
 ```
 
 查看 `.private/demo-01/design.html` 和 `delivery.json`。浏览器回放结果与人工确认的范围分别记录，未确认的映射需按[验收清单](validation/acceptance.md)复查。用户原型、截图和审批资料请保留在本地。
+
+第一份示例包括工作台、任务、录制、弹窗和两张同名配置稿。第二份直接使用普通 HTML，通过标题和字段匹配设置、消息中心及标签统计。生成的 `layer-evidence.json` 可逐个控件核对来源。页面共用选择器时，只有实际可区分的状态才采用不同取值。
 
 已有正式审核资料时，可按[跨端复用协议](core/design-protocol.md)生成同源的 Figma 计划和 React、Vue、HTML 组件模型。日常走查无需准备审批包。
 

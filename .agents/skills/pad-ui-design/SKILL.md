@@ -18,6 +18,8 @@ description: 在设计、实现或评审 Arena Pad 界面时查阅 UI Design 业
 5. 成品运行同一组操作，核对业务指纹、脚本、控件、下载、路由、资源和输入值。检查标准竖屏、窄屏和横屏的全页截图，逐项看错位、遮挡、溢出、长文、弹窗、状态切换、滚动和返回。任何页面只有外壳被适配、场景未覆盖或回放失败时，补充检索、样式或案例，在新目录重新测试。不得修改输入来让检查通过。
 6. 打开实际的 `design.html`，复查 `delivery.json` 和待审核项。能够修复的缺口先修复。确实无法验证的路径、资源缺失、字体替代、未审批变体和无可见变化的操作分别列明。测试截图、报告、缓存和用户原型留在本地。不要把中间预览当作整份结果，不得替代人工评审签字。
 
+逐状态看 `layer-evidence.json` 的实际图层来源和 `mapping.json` 中的 `layerStyles`、`withheld`。某状态缺少图层证据时，核对原稿的标题、父级和已有变体，再补充 `bindings` 或 `layerBindings`。不能把通用角色参考当成已找到同页设计。在 `coverage.unvisited` 找到可编辑字段时补充真实的本地填写案例，重新扫描。
+
 ```sh
 python tools/one_shot.py "/path/to/input.html" "/path/to/new-private-output"
 python tools/one_shot.py "/path/to/input.html" "/path/to/another-output" --cases "/path/to/journeys.json"
